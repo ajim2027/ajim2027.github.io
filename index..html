@@ -1,0 +1,1895 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>QR Code Designer</title>
+<meta name="description" content="">
+<meta name="theme-color" content="#2563eb">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%94%B3%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;700&family=Noto+Sans+Devanagari:wght@400;700&family=Baloo+Da+2:wght@800&family=Baloo+2:wght@800&family=Galada&family=Kalam:wght@700&family=Noto+Serif+Bengali:wght@700&family=Noto+Serif+Devanagari:wght@700&display=swap">
+<style>
+:root{--bg:#f3f6fb;--card:#fff;--text:#0f172a;--muted:#64748b;--line:#dbe3ef;--accent:#2563eb;--err:#dc2626;--warn:#b45309;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1220;--card:#131c2e;--text:#e8eefc;--muted:#94a3b8;--line:#25324b;--accent:#3b82f6;--err:#f87171;--warn:#fbbf24}}
+:root[data-theme="dark"]{--bg:#0b1220;--card:#131c2e;--text:#e8eefc;--muted:#94a3b8;--line:#25324b;--accent:#3b82f6;--err:#f87171;--warn:#fbbf24}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Noto Sans Bengali","Noto Sans Devanagari","Hind Siliguri",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5}
+.wrap{max-width:900px;margin:0 auto;padding:22px 16px 40px}
+h1{font-size:1.55rem;margin:0 0 4px}
+h2{font-size:1rem;margin:20px 0 8px}
+.sub{color:var(--muted);margin:0 0 16px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+@media (max-width:760px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+label{display:block;font-weight:600;margin:12px 0 4px;font-size:.95rem}
+input[type=text],textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text);font:inherit}
+textarea{min-height:76px;resize:vertical}
+input:focus,textarea:focus{outline:2px solid var(--accent);border-color:transparent}
+button{font:inherit;cursor:pointer;border:0;border-radius:10px;padding:12px 16px;font-weight:600}
+.primary{background:var(--accent);color:#fff;width:100%;margin-top:16px}
+.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+.err{color:var(--err);font-size:.9rem;margin-top:10px;min-height:1.2em}
+.hint{color:var(--muted);font-size:.85rem;margin-top:8px}
+.warn{color:var(--warn);font-size:.85rem;margin-top:8px;min-height:1.2em}
+.styles{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.st{padding:6px;border:2px solid var(--line);background:var(--bg);color:var(--text);border-radius:12px;font-size:.78rem;display:flex;flex-direction:column;align-items:center;gap:4px}
+.st canvas{width:100%;max-width:64px;height:auto;border-radius:6px;background:#fff}
+.st.on{border-color:var(--accent)}
+.sw{display:flex;flex-wrap:wrap;gap:10px}
+.dot{width:38px;height:38px;border-radius:50%;border:3px solid var(--line);padding:0;position:relative;overflow:hidden}
+.dot i{position:absolute;inset:0;background:var(--b)}
+.dot b{position:absolute;inset:0;background:var(--f);clip-path:polygon(0 0,100% 0,0 100%)}
+.dot.on{border-color:var(--accent)}
+.bgm{display:flex;gap:8px}
+.bgb{flex:1;border:2px solid var(--line);background:var(--bg);color:var(--text);padding:10px 4px;font-size:.84rem;border-radius:12px}
+.bgb.on{border-color:var(--accent)}
+.hide{display:none}
+.drop{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;padding:22px 12px;margin-top:10px;border:2px dashed var(--accent);border-radius:14px;cursor:pointer;background:var(--bg);font-weight:400}
+.dt{font-weight:700;color:var(--accent)}.ds{font-size:.8rem;color:var(--muted)}
+.drop input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;padding:0;border:0;font-size:0}
+.thumbs{display:flex;gap:8px;overflow-x:auto;margin-top:10px;padding-bottom:4px}
+.th{width:56px;height:56px;border-radius:10px;border:3px solid var(--line);object-fit:cover;flex:none;cursor:pointer}
+.th.on{border-color:var(--accent)}
+.dot.g i{background:var(--b)}
+.lg{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.lgb{min-width:46px;height:46px;border-radius:12px;border:2px solid var(--line);background:var(--bg);padding:3px 6px;display:flex;align-items:center;justify-content:center;color:var(--text);font-size:.78rem}
+.lgb.on{border-color:var(--accent)}
+.lgb canvas{width:34px;height:34px}
+.cr{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px}
+.cs{width:32px;height:32px;border-radius:50%;border:3px solid var(--line);padding:0;flex:none}
+.cs.on{border-color:var(--accent)}
+.cr input[type=color]{width:44px;height:34px;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:2px}
+.hero{background:linear-gradient(135deg,#1d4ed8 0%,#7c3aed 55%,#db2777 100%);color:#fff;padding:calc(28px + env(safe-area-inset-top,0px)) 16px 40px}
+.hin{max-width:900px;margin:0 auto;display:grid;grid-template-columns:1.15fr .85fr;gap:24px;align-items:center}
+@media (max-width:760px){.hin{grid-template-columns:1fr}}
+.brand{font-weight:800;letter-spacing:.3px;opacity:.95;margin-bottom:18px}
+.greet{display:inline-block;background:rgba(255,255,255,.18);padding:6px 14px;border-radius:999px;font-size:.9rem;font-weight:600}
+.hero h1{font-size:2rem;line-height:1.25;margin:14px 0 10px;color:#fff}
+.hero p{margin:0 0 20px;opacity:.95}
+.cta{display:inline-block;background:#fff;color:#1d4ed8;text-decoration:none;font-weight:800;padding:14px 24px;border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.hs canvas{width:100%;max-width:320px;height:auto;display:block;margin:0 auto;border-radius:20px;box-shadow:0 16px 40px rgba(0,0,0,.35);transform:rotate(3deg)}
+.sec{max-width:900px;margin:0 auto;padding:30px 16px 0}
+.sec h2{font-size:1.35rem;margin:0 0 4px}
+.sec .sub{margin-bottom:14px}
+.samples{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media (max-width:760px){.samples{grid-template-columns:repeat(2,1fr)}}
+.sc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px;text-align:center;font-size:.82rem;color:var(--muted)}
+.sc canvas{width:100%;height:auto;border-radius:10px;display:block;margin-bottom:6px}
+.steps,.feats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media (max-width:760px){.steps,.feats{grid-template-columns:1fr}}
+.step b{display:block}
+.step,.feat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.num{display:flex;width:34px;height:34px;border-radius:50%;background:var(--accent);color:#fff;font-weight:800;align-items:center;justify-content:center;margin-bottom:8px}
+.feat b{display:block;margin-bottom:2px}
+.feat span{color:var(--muted);font-size:.9rem}
+.foot{max-width:900px;margin:10px auto 0;padding:26px 16px calc(30px + env(safe-area-inset-bottom,0px));text-align:center;color:var(--muted);font-size:.85rem}
+.foot a{color:var(--accent)}
+.mk{max-width:900px;margin:0 auto;padding:30px 16px 0}
+.mk h2{font-size:1.35rem;margin:0 0 4px}
+.top{max-width:900px;margin:0 auto 6px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.top .brand{margin:0;color:#fff;text-decoration:none}
+.langs{display:flex;gap:6px}
+.langs button{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.35);padding:7px 12px;border-radius:999px;font-size:.85rem;font-weight:700}
+.langs button.on{background:#fff;color:#1d4ed8;border-color:#fff}
+#privacy{display:none;max-width:760px;margin:0 auto;padding:26px 16px 10px}
+#privacy h2{margin:0 0 10px}
+#privacy p{margin:0 0 12px}
+#privacy a.back{color:var(--accent);font-weight:700;text-decoration:none;display:inline-block;margin-bottom:14px}
+body.pp .hin,body.pp .sec,body.pp .mk,body.pp .wrap{display:none}
+body.pp #privacy{display:block}
+body.pp .hero{padding-bottom:16px}
+.pick{display:flex;gap:12px;margin-top:10px}
+.pick div{flex:1}
+.pick input{width:100%;height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:3px}
+.pick span{font-size:.85rem;font-weight:600}
+#ph{color:var(--muted);text-align:center;padding:60px 10px}
+#out{display:none;text-align:center}
+#cv{width:100%;max-width:360px;height:auto;border-radius:12px;border:1px solid var(--line)}
+.row{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.row button{flex:1;min-width:130px}
+.row .primary{margin:0}
+</style>
+</head>
+<body>
+<header class="hero">
+<nav class="top"><a class="brand" href="#">🔳 <span data-i18n="brand">QR Code Designer</span></a><div class="langs"><button type="button" data-l="bn">বাংলা</button><button type="button" data-l="en">English</button><button type="button" data-l="hi">हिन्दी</button></div></nav>
+<div class="hin">
+  <div>
+    <span class="greet" id="greet"></span>
+    <h1 data-i18n="hero_h"></h1>
+    <p data-i18n="hero_p"></p>
+    <a class="cta" href="#make" data-i18n="cta"></a>
+  </div>
+  <div class="hs"><canvas id="hero1" data-i18n-al="hero_alt" aria-label="QR code sample"></canvas></div>
+</div></header>
+<section class="sec">
+  <h2 data-i18n="s_h"></h2>
+  <p class="sub" data-i18n="s_sub"></p>
+  <div class="samples">
+    <div class="sc"><canvas id="sp1"></canvas><span data-i18n="s1"></span></div>
+    <div class="sc"><canvas id="sp2"></canvas><span data-i18n="s2"></span></div>
+    <div class="sc"><canvas id="sp3"></canvas><span data-i18n="s3"></span></div>
+    <div class="sc"><canvas id="sp4"></canvas><span data-i18n="s4"></span></div>
+  </div>
+</section>
+<section class="sec">
+  <h2 data-i18n="how_h"></h2>
+  <div class="steps">
+    <div class="step"><div class="num" data-i18n="n1"></div><b data-i18n="st1_t"></b><span style="display:block;margin-top:2px" data-i18n="st1_d"></span></div>
+    <div class="step"><div class="num" data-i18n="n2"></div><b data-i18n="st2_t"></b><span style="display:block;margin-top:2px" data-i18n="st2_d"></span></div>
+    <div class="step"><div class="num" data-i18n="n3"></div><b data-i18n="st3_t"></b><span style="display:block;margin-top:2px" data-i18n="st3_d"></span></div>
+  </div>
+</section>
+<section class="sec">
+  <h2 data-i18n="why_h"></h2>
+  <div class="feats">
+    <div class="feat"><b data-i18n="f1_t"></b><span data-i18n="f1_d"></span></div>
+    <div class="feat"><b data-i18n="f2_t"></b><span data-i18n="f2_d"></span></div>
+    <div class="feat"><b data-i18n="f3_t"></b><span data-i18n="f3_d"></span></div>
+    <div class="feat"><b data-i18n="f4_t"></b><span data-i18n="f4_d"></span></div>
+    <div class="feat"><b data-i18n="f5_t"></b><span data-i18n="f5_d"></span></div>
+    <div class="feat"><b data-i18n="f6_t"></b><span data-i18n="f6_d"></span></div>
+  </div>
+</section>
+<div class="mk" id="make">
+  <h2 data-i18n="mk_h"></h2>
+  <p class="sub" data-i18n="mk_sub"></p>
+</div>
+<div class="wrap" style="padding-top:12px">
+  <div class="grid">
+    <div class="card">
+      <label for="n" data-i18n="l_name"></label>
+      <input type="text" id="n" autocomplete="name" data-i18n-ph="ph_name" placeholder="">
+      <label data-i18n="l_nstyle"></label>
+      <div class="lg" id="ns"></div>
+      <label data-i18n="l_ncol"></label>
+      <div class="cr" id="ncr"></div>
+      <div class="lg" id="lg"></div>
+      <div class="hint" data-i18n="lg_hint"></div>
+      <label for="l" data-i18n="l_link"></label>
+      <input type="text" id="l" inputmode="url" placeholder="https://www.facebook.com/...">
+      <label for="t" data-i18n="l_note"></label>
+      <textarea id="t" maxlength="90" data-i18n-ph="ph_note" placeholder=""></textarea>
+      <label data-i18n="l_tcol"></label>
+      <div class="cr" id="tcr"></div>
+
+      <h2 data-i18n="h_design"></h2>
+      <div class="styles" id="styles"></div>
+
+      <h2 data-i18n="h_color"></h2>
+      <div class="sw" id="sw"></div>
+      <div class="pick">
+        <div><span data-i18n="c_qr"></span><input type="color" id="cf" value="#1d4ed8"></div>
+        <div><span data-i18n="c_bg"></span><input type="color" id="cb" value="#ffffff"></div>
+      </div>
+      <h2 data-i18n="h_bgd"></h2>
+      <div class="bgm" id="bgm">
+        <button type="button" class="bgb on" data-m="plain" data-i18n="bg_plain"></button>
+        <button type="button" class="bgb" data-m="grad" data-i18n="bg_grad"></button>
+        <button type="button" class="bgb" data-m="photo" data-i18n="bg_photo"></button>
+      </div>
+      <div class="sw hide" id="bgg" style="margin-top:10px"></div>
+      <div class="hide" id="bgp">
+        <label class="drop" for="file">
+          <span class="dt" data-i18n="drop_t"></span>
+          <span class="ds" data-i18n="drop_d"></span>
+          <input id="file" type="file" accept="image/*" multiple>
+        </label>
+        <div class="thumbs" id="thumbs"></div>
+        <div class="hint" id="phint" data-i18n="phint"></div>
+      </div>
+      <div class="hide" id="veilbox">
+        <label for="veil" data-i18n="l_veil"></label>
+        <input type="range" id="veil" min="0" max="90" value="62" style="width:100%">
+        <label style="display:flex;align-items:center;gap:8px;font-weight:600;margin-top:10px"><input type="checkbox" id="halo" checked style="width:auto"> <span data-i18n="chk_halo"></span></label>
+        <div class="hint" data-i18n="veil_hint"></div>
+      </div>
+      <div class="warn" id="warn"></div>
+      <div class="err" id="err"></div>
+      <button class="primary" id="go" type="button" data-i18n="go"></button>
+    </div>
+    <div class="card">
+      <div id="ph" data-i18n="ph"></div>
+      <div id="out">
+        <canvas id="cv"></canvas>
+        <div class="row">
+          <button class="primary" id="dl" type="button" data-i18n="dl"></button>
+          <button class="ghost" id="reset" type="button" data-i18n="reset"></button>
+        </div>
+        <div class="hint" id="hint" data-i18n="hint"></div>
+      </div>
+    </div>
+  </div>
+</div>
+<section id="privacy">
+  <a class="back" href="#" data-i18n="pv_back"></a>
+  <h2 data-i18n="pv_h"></h2>
+  <p data-i18n="pv1"></p><p data-i18n="pv2"></p><p data-i18n="pv3"></p><p data-i18n="pv4"></p><p data-i18n="pv5"></p>
+  <p><span data-i18n="pv_c"></span> <strong data-i18n="pv_e"></strong></p>
+</section>
+<footer class="foot"><span data-i18n="foot"></span> · <a href="#privacy" data-i18n="foot_priv"></a></footer>
+<script>
+/* QR generator: QRCode for JavaScript, Copyright (c) 2009 Kazuhiko Arase, MIT license (http://www.opensource.org/licenses/mit-license.php). "QR Code" is a registered trademark of DENSO WAVE INCORPORATED. Bundled from the qrcode-terminal vendor copy. */
+(function(){
+var defs={};
+defs["QR8bitByte"]=function(module,exports,require){
+var QRMode = require('./QRMode');
+
+function QR8bitByte(data) {
+	this.mode = QRMode.MODE_8BIT_BYTE;
+	this.data = data;
+}
+
+QR8bitByte.prototype = {
+
+	getLength : function() {
+		return this.data.length;
+	},
+	
+	write : function(buffer) {
+		for (var i = 0; i < this.data.length; i++) {
+			// not JIS ...
+			buffer.put(this.data.charCodeAt(i), 8);
+		}
+	}
+};
+
+module.exports = QR8bitByte;
+
+};
+defs["QRBitBuffer"]=function(module,exports,require){
+function QRBitBuffer() {
+	this.buffer = [];
+	this.length = 0;
+}
+
+QRBitBuffer.prototype = {
+
+	get : function(index) {
+		var bufIndex = Math.floor(index / 8);
+		return ( (this.buffer[bufIndex] >>> (7 - index % 8) ) & 1) == 1;
+	},
+	
+	put : function(num, length) {
+		for (var i = 0; i < length; i++) {
+			this.putBit( ( (num >>> (length - i - 1) ) & 1) == 1);
+		}
+	},
+	
+	getLengthInBits : function() {
+		return this.length;
+	},
+	
+	putBit : function(bit) {
+	
+		var bufIndex = Math.floor(this.length / 8);
+		if (this.buffer.length <= bufIndex) {
+			this.buffer.push(0);
+		}
+	
+		if (bit) {
+			this.buffer[bufIndex] |= (0x80 >>> (this.length % 8) );
+		}
+	
+		this.length++;
+	}
+};
+
+module.exports = QRBitBuffer;
+
+};
+defs["QRErrorCorrectLevel"]=function(module,exports,require){
+module.exports = {
+	L : 1,
+	M : 0,
+	Q : 3,
+	H : 2
+};
+
+
+};
+defs["QRMaskPattern"]=function(module,exports,require){
+module.exports = {
+	PATTERN000 : 0,
+	PATTERN001 : 1,
+	PATTERN010 : 2,
+	PATTERN011 : 3,
+	PATTERN100 : 4,
+	PATTERN101 : 5,
+	PATTERN110 : 6,
+	PATTERN111 : 7
+};
+
+};
+defs["QRMath"]=function(module,exports,require){
+var QRMath = {
+
+	glog : function(n) {
+	
+		if (n < 1) {
+			throw new Error("glog(" + n + ")");
+		}
+		
+		return QRMath.LOG_TABLE[n];
+	},
+	
+	gexp : function(n) {
+	
+		while (n < 0) {
+			n += 255;
+		}
+	
+		while (n >= 256) {
+			n -= 255;
+		}
+	
+		return QRMath.EXP_TABLE[n];
+	},
+	
+	EXP_TABLE : new Array(256),
+	
+	LOG_TABLE : new Array(256)
+
+};
+	
+for (var i = 0; i < 8; i++) {
+	QRMath.EXP_TABLE[i] = 1 << i;
+}
+for (var i = 8; i < 256; i++) {
+	QRMath.EXP_TABLE[i] = QRMath.EXP_TABLE[i - 4]
+		^ QRMath.EXP_TABLE[i - 5]
+		^ QRMath.EXP_TABLE[i - 6]
+		^ QRMath.EXP_TABLE[i - 8];
+}
+for (var i = 0; i < 255; i++) {
+	QRMath.LOG_TABLE[QRMath.EXP_TABLE[i] ] = i;
+}
+
+module.exports = QRMath;
+
+};
+defs["QRMode"]=function(module,exports,require){
+module.exports = {
+    MODE_NUMBER :       1 << 0,
+    MODE_ALPHA_NUM :    1 << 1,
+    MODE_8BIT_BYTE :    1 << 2,
+    MODE_KANJI :        1 << 3
+};
+
+};
+defs["QRPolynomial"]=function(module,exports,require){
+var QRMath = require('./QRMath');
+
+function QRPolynomial(num, shift) {
+	if (num.length === undefined) {
+		throw new Error(num.length + "/" + shift);
+	}
+
+	var offset = 0;
+
+	while (offset < num.length && num[offset] === 0) {
+		offset++;
+	}
+
+	this.num = new Array(num.length - offset + shift);
+	for (var i = 0; i < num.length - offset; i++) {
+		this.num[i] = num[i + offset];
+	}
+}
+
+QRPolynomial.prototype = {
+
+	get : function(index) {
+		return this.num[index];
+	},
+	
+	getLength : function() {
+		return this.num.length;
+	},
+	
+	multiply : function(e) {
+	
+		var num = new Array(this.getLength() + e.getLength() - 1);
+	
+		for (var i = 0; i < this.getLength(); i++) {
+			for (var j = 0; j < e.getLength(); j++) {
+				num[i + j] ^= QRMath.gexp(QRMath.glog(this.get(i) ) + QRMath.glog(e.get(j) ) );
+			}
+		}
+	
+		return new QRPolynomial(num, 0);
+	},
+	
+	mod : function(e) {
+	
+		if (this.getLength() - e.getLength() < 0) {
+			return this;
+		}
+	
+		var ratio = QRMath.glog(this.get(0) ) - QRMath.glog(e.get(0) );
+	
+		var num = new Array(this.getLength() );
+		
+		for (var i = 0; i < this.getLength(); i++) {
+			num[i] = this.get(i);
+		}
+		
+		for (var x = 0; x < e.getLength(); x++) {
+			num[x] ^= QRMath.gexp(QRMath.glog(e.get(x) ) + ratio);
+		}
+	
+		// recursive call
+		return new QRPolynomial(num, 0).mod(e);
+	}
+};
+
+module.exports = QRPolynomial;
+
+};
+defs["QRRSBlock"]=function(module,exports,require){
+var QRErrorCorrectLevel = require('./QRErrorCorrectLevel');
+
+function QRRSBlock(totalCount, dataCount) {
+	this.totalCount = totalCount;
+	this.dataCount  = dataCount;
+}
+
+QRRSBlock.RS_BLOCK_TABLE = [
+
+	// L
+	// M
+	// Q
+	// H
+
+	// 1
+	[1, 26, 19],
+	[1, 26, 16],
+	[1, 26, 13],
+	[1, 26, 9],
+	
+	// 2
+	[1, 44, 34],
+	[1, 44, 28],
+	[1, 44, 22],
+	[1, 44, 16],
+
+	// 3
+	[1, 70, 55],
+	[1, 70, 44],
+	[2, 35, 17],
+	[2, 35, 13],
+
+	// 4		
+	[1, 100, 80],
+	[2, 50, 32],
+	[2, 50, 24],
+	[4, 25, 9],
+	
+	// 5
+	[1, 134, 108],
+	[2, 67, 43],
+	[2, 33, 15, 2, 34, 16],
+	[2, 33, 11, 2, 34, 12],
+	
+	// 6
+	[2, 86, 68],
+	[4, 43, 27],
+	[4, 43, 19],
+	[4, 43, 15],
+	
+	// 7		
+	[2, 98, 78],
+	[4, 49, 31],
+	[2, 32, 14, 4, 33, 15],
+	[4, 39, 13, 1, 40, 14],
+	
+	// 8
+	[2, 121, 97],
+	[2, 60, 38, 2, 61, 39],
+	[4, 40, 18, 2, 41, 19],
+	[4, 40, 14, 2, 41, 15],
+	
+	// 9
+	[2, 146, 116],
+	[3, 58, 36, 2, 59, 37],
+	[4, 36, 16, 4, 37, 17],
+	[4, 36, 12, 4, 37, 13],
+	
+	// 10		
+	[2, 86, 68, 2, 87, 69],
+	[4, 69, 43, 1, 70, 44],
+	[6, 43, 19, 2, 44, 20],
+	[6, 43, 15, 2, 44, 16],
+
+	// 11
+	[4, 101, 81],
+	[1, 80, 50, 4, 81, 51],
+	[4, 50, 22, 4, 51, 23],
+	[3, 36, 12, 8, 37, 13],
+
+	// 12
+	[2, 116, 92, 2, 117, 93],
+	[6, 58, 36, 2, 59, 37],
+	[4, 46, 20, 6, 47, 21],
+	[7, 42, 14, 4, 43, 15],
+
+	// 13
+	[4, 133, 107],
+	[8, 59, 37, 1, 60, 38],
+	[8, 44, 20, 4, 45, 21],
+	[12, 33, 11, 4, 34, 12],
+
+	// 14
+	[3, 145, 115, 1, 146, 116],
+	[4, 64, 40, 5, 65, 41],
+	[11, 36, 16, 5, 37, 17],
+	[11, 36, 12, 5, 37, 13],
+
+	// 15
+	[5, 109, 87, 1, 110, 88],
+	[5, 65, 41, 5, 66, 42],
+	[5, 54, 24, 7, 55, 25],
+	[11, 36, 12],
+
+	// 16
+	[5, 122, 98, 1, 123, 99],
+	[7, 73, 45, 3, 74, 46],
+	[15, 43, 19, 2, 44, 20],
+	[3, 45, 15, 13, 46, 16],
+
+	// 17
+	[1, 135, 107, 5, 136, 108],
+	[10, 74, 46, 1, 75, 47],
+	[1, 50, 22, 15, 51, 23],
+	[2, 42, 14, 17, 43, 15],
+
+	// 18
+	[5, 150, 120, 1, 151, 121],
+	[9, 69, 43, 4, 70, 44],
+	[17, 50, 22, 1, 51, 23],
+	[2, 42, 14, 19, 43, 15],
+
+	// 19
+	[3, 141, 113, 4, 142, 114],
+	[3, 70, 44, 11, 71, 45],
+	[17, 47, 21, 4, 48, 22],
+	[9, 39, 13, 16, 40, 14],
+
+	// 20
+	[3, 135, 107, 5, 136, 108],
+	[3, 67, 41, 13, 68, 42],
+	[15, 54, 24, 5, 55, 25],
+	[15, 43, 15, 10, 44, 16],
+
+	// 21
+	[4, 144, 116, 4, 145, 117],
+	[17, 68, 42],
+	[17, 50, 22, 6, 51, 23],
+	[19, 46, 16, 6, 47, 17],
+
+	// 22
+	[2, 139, 111, 7, 140, 112],
+	[17, 74, 46],
+	[7, 54, 24, 16, 55, 25],
+	[34, 37, 13],
+
+	// 23
+	[4, 151, 121, 5, 152, 122],
+	[4, 75, 47, 14, 76, 48],
+	[11, 54, 24, 14, 55, 25],
+	[16, 45, 15, 14, 46, 16],
+
+	// 24
+	[6, 147, 117, 4, 148, 118],
+	[6, 73, 45, 14, 74, 46],
+	[11, 54, 24, 16, 55, 25],
+	[30, 46, 16, 2, 47, 17],
+
+	// 25
+	[8, 132, 106, 4, 133, 107],
+	[8, 75, 47, 13, 76, 48],
+	[7, 54, 24, 22, 55, 25],
+	[22, 45, 15, 13, 46, 16],
+
+	// 26
+	[10, 142, 114, 2, 143, 115],
+	[19, 74, 46, 4, 75, 47],
+	[28, 50, 22, 6, 51, 23],
+	[33, 46, 16, 4, 47, 17],
+
+	// 27
+	[8, 152, 122, 4, 153, 123],
+	[22, 73, 45, 3, 74, 46],
+	[8, 53, 23, 26, 54, 24],
+	[12, 45, 15, 28, 46, 16],
+
+	// 28
+	[3, 147, 117, 10, 148, 118],
+	[3, 73, 45, 23, 74, 46],
+	[4, 54, 24, 31, 55, 25],
+	[11, 45, 15, 31, 46, 16],
+
+	// 29
+	[7, 146, 116, 7, 147, 117],
+	[21, 73, 45, 7, 74, 46],
+	[1, 53, 23, 37, 54, 24],
+	[19, 45, 15, 26, 46, 16],
+
+	// 30
+	[5, 145, 115, 10, 146, 116],
+	[19, 75, 47, 10, 76, 48],
+	[15, 54, 24, 25, 55, 25],
+	[23, 45, 15, 25, 46, 16],
+
+	// 31
+	[13, 145, 115, 3, 146, 116],
+	[2, 74, 46, 29, 75, 47],
+	[42, 54, 24, 1, 55, 25],
+	[23, 45, 15, 28, 46, 16],
+
+	// 32
+	[17, 145, 115],
+	[10, 74, 46, 23, 75, 47],
+	[10, 54, 24, 35, 55, 25],
+	[19, 45, 15, 35, 46, 16],
+
+	// 33
+	[17, 145, 115, 1, 146, 116],
+	[14, 74, 46, 21, 75, 47],
+	[29, 54, 24, 19, 55, 25],
+	[11, 45, 15, 46, 46, 16],
+
+	// 34
+	[13, 145, 115, 6, 146, 116],
+	[14, 74, 46, 23, 75, 47],
+	[44, 54, 24, 7, 55, 25],
+	[59, 46, 16, 1, 47, 17],
+
+	// 35
+	[12, 151, 121, 7, 152, 122],
+	[12, 75, 47, 26, 76, 48],
+	[39, 54, 24, 14, 55, 25],
+	[22, 45, 15, 41, 46, 16],
+
+	// 36
+	[6, 151, 121, 14, 152, 122],
+	[6, 75, 47, 34, 76, 48],
+	[46, 54, 24, 10, 55, 25],
+	[2, 45, 15, 64, 46, 16],
+
+	// 37
+	[17, 152, 122, 4, 153, 123],
+	[29, 74, 46, 14, 75, 47],
+	[49, 54, 24, 10, 55, 25],
+	[24, 45, 15, 46, 46, 16],
+
+	// 38
+	[4, 152, 122, 18, 153, 123],
+	[13, 74, 46, 32, 75, 47],
+	[48, 54, 24, 14, 55, 25],
+	[42, 45, 15, 32, 46, 16],
+
+	// 39
+	[20, 147, 117, 4, 148, 118],
+	[40, 75, 47, 7, 76, 48],
+	[43, 54, 24, 22, 55, 25],
+	[10, 45, 15, 67, 46, 16],
+
+	// 40
+	[19, 148, 118, 6, 149, 119],
+	[18, 75, 47, 31, 76, 48],
+	[34, 54, 24, 34, 55, 25],
+	[20, 45, 15, 61, 46, 16]
+];
+
+QRRSBlock.getRSBlocks = function(typeNumber, errorCorrectLevel) {
+	
+	var rsBlock = QRRSBlock.getRsBlockTable(typeNumber, errorCorrectLevel);
+	
+	if (rsBlock === undefined) {
+		throw new Error("bad rs block @ typeNumber:" + typeNumber + "/errorCorrectLevel:" + errorCorrectLevel);
+	}
+
+	var length = rsBlock.length / 3;
+	
+	var list = [];
+	
+	for (var i = 0; i < length; i++) {
+
+		var count = rsBlock[i * 3 + 0];
+		var totalCount = rsBlock[i * 3 + 1];
+		var dataCount  = rsBlock[i * 3 + 2];
+
+		for (var j = 0; j < count; j++) {
+			list.push(new QRRSBlock(totalCount, dataCount) );	
+		}
+	}
+	
+	return list;
+};
+
+QRRSBlock.getRsBlockTable = function(typeNumber, errorCorrectLevel) {
+
+	switch(errorCorrectLevel) {
+	case QRErrorCorrectLevel.L :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 0];
+	case QRErrorCorrectLevel.M :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 1];
+	case QRErrorCorrectLevel.Q :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 2];
+	case QRErrorCorrectLevel.H :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 3];
+	default :
+		return undefined;
+	}
+};
+
+module.exports = QRRSBlock;
+
+};
+defs["QRUtil"]=function(module,exports,require){
+var QRMode = require('./QRMode');
+var QRPolynomial = require('./QRPolynomial');
+var QRMath = require('./QRMath');
+var QRMaskPattern = require('./QRMaskPattern');
+
+var QRUtil = {
+
+    PATTERN_POSITION_TABLE : [
+        [],
+        [6, 18],
+        [6, 22],
+        [6, 26],
+        [6, 30],
+        [6, 34],
+        [6, 22, 38],
+        [6, 24, 42],
+        [6, 26, 46],
+        [6, 28, 50],
+        [6, 30, 54],        
+        [6, 32, 58],
+        [6, 34, 62],
+        [6, 26, 46, 66],
+        [6, 26, 48, 70],
+        [6, 26, 50, 74],
+        [6, 30, 54, 78],
+        [6, 30, 56, 82],
+        [6, 30, 58, 86],
+        [6, 34, 62, 90],
+        [6, 28, 50, 72, 94],
+        [6, 26, 50, 74, 98],
+        [6, 30, 54, 78, 102],
+        [6, 28, 54, 80, 106],
+        [6, 32, 58, 84, 110],
+        [6, 30, 58, 86, 114],
+        [6, 34, 62, 90, 118],
+        [6, 26, 50, 74, 98, 122],
+        [6, 30, 54, 78, 102, 126],
+        [6, 26, 52, 78, 104, 130],
+        [6, 30, 56, 82, 108, 134],
+        [6, 34, 60, 86, 112, 138],
+        [6, 30, 58, 86, 114, 142],
+        [6, 34, 62, 90, 118, 146],
+        [6, 30, 54, 78, 102, 126, 150],
+        [6, 24, 50, 76, 102, 128, 154],
+        [6, 28, 54, 80, 106, 132, 158],
+        [6, 32, 58, 84, 110, 136, 162],
+        [6, 26, 54, 82, 110, 138, 166],
+        [6, 30, 58, 86, 114, 142, 170]
+    ],
+
+    G15 : (1 << 10) | (1 << 8) | (1 << 5) | (1 << 4) | (1 << 2) | (1 << 1) | (1 << 0),
+    G18 : (1 << 12) | (1 << 11) | (1 << 10) | (1 << 9) | (1 << 8) | (1 << 5) | (1 << 2) | (1 << 0),
+    G15_MASK : (1 << 14) | (1 << 12) | (1 << 10)    | (1 << 4) | (1 << 1),
+
+    getBCHTypeInfo : function(data) {
+        var d = data << 10;
+        while (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G15) >= 0) {
+            d ^= (QRUtil.G15 << (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G15) ) );    
+        }
+        return ( (data << 10) | d) ^ QRUtil.G15_MASK;
+    },
+
+    getBCHTypeNumber : function(data) {
+        var d = data << 12;
+        while (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G18) >= 0) {
+            d ^= (QRUtil.G18 << (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G18) ) );    
+        }
+        return (data << 12) | d;
+    },
+
+    getBCHDigit : function(data) {
+
+        var digit = 0;
+
+        while (data !== 0) {
+            digit++;
+            data >>>= 1;
+        }
+
+        return digit;
+    },
+
+    getPatternPosition : function(typeNumber) {
+        return QRUtil.PATTERN_POSITION_TABLE[typeNumber - 1];
+    },
+
+    getMask : function(maskPattern, i, j) {
+        
+        switch (maskPattern) {
+            
+        case QRMaskPattern.PATTERN000 : return (i + j) % 2 === 0;
+        case QRMaskPattern.PATTERN001 : return i % 2 === 0;
+        case QRMaskPattern.PATTERN010 : return j % 3 === 0;
+        case QRMaskPattern.PATTERN011 : return (i + j) % 3 === 0;
+        case QRMaskPattern.PATTERN100 : return (Math.floor(i / 2) + Math.floor(j / 3) ) % 2 === 0;
+        case QRMaskPattern.PATTERN101 : return (i * j) % 2 + (i * j) % 3 === 0;
+        case QRMaskPattern.PATTERN110 : return ( (i * j) % 2 + (i * j) % 3) % 2 === 0;
+        case QRMaskPattern.PATTERN111 : return ( (i * j) % 3 + (i + j) % 2) % 2 === 0;
+
+        default :
+            throw new Error("bad maskPattern:" + maskPattern);
+        }
+    },
+
+    getErrorCorrectPolynomial : function(errorCorrectLength) {
+
+        var a = new QRPolynomial([1], 0);
+
+        for (var i = 0; i < errorCorrectLength; i++) {
+            a = a.multiply(new QRPolynomial([1, QRMath.gexp(i)], 0) );
+        }
+
+        return a;
+    },
+
+    getLengthInBits : function(mode, type) {
+
+        if (1 <= type && type < 10) {
+
+            // 1 - 9
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 10;
+            case QRMode.MODE_ALPHA_NUM  : return 9;
+            case QRMode.MODE_8BIT_BYTE  : return 8;
+            case QRMode.MODE_KANJI      : return 8;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else if (type < 27) {
+
+            // 10 - 26
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 12;
+            case QRMode.MODE_ALPHA_NUM  : return 11;
+            case QRMode.MODE_8BIT_BYTE  : return 16;
+            case QRMode.MODE_KANJI      : return 10;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else if (type < 41) {
+
+            // 27 - 40
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 14;
+            case QRMode.MODE_ALPHA_NUM  : return 13;
+            case QRMode.MODE_8BIT_BYTE  : return 16;
+            case QRMode.MODE_KANJI      : return 12;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else {
+            throw new Error("type:" + type);
+        }
+    },
+
+    getLostPoint : function(qrCode) {
+        
+        var moduleCount = qrCode.getModuleCount();
+        var lostPoint = 0;
+        var row = 0; 
+        var col = 0;
+
+        
+        // LEVEL1
+        
+        for (row = 0; row < moduleCount; row++) {
+
+            for (col = 0; col < moduleCount; col++) {
+
+                var sameCount = 0;
+                var dark = qrCode.isDark(row, col);
+
+                for (var r = -1; r <= 1; r++) {
+
+                    if (row + r < 0 || moduleCount <= row + r) {
+                        continue;
+                    }
+
+                    for (var c = -1; c <= 1; c++) {
+
+                        if (col + c < 0 || moduleCount <= col + c) {
+                            continue;
+                        }
+
+                        if (r === 0 && c === 0) {
+                            continue;
+                        }
+
+                        if (dark === qrCode.isDark(row + r, col + c) ) {
+                            sameCount++;
+                        }
+                    }
+                }
+
+                if (sameCount > 5) {
+                    lostPoint += (3 + sameCount - 5);
+                }
+            }
+        }
+
+        // LEVEL2
+
+        for (row = 0; row < moduleCount - 1; row++) {
+            for (col = 0; col < moduleCount - 1; col++) {
+                var count = 0;
+                if (qrCode.isDark(row,     col    ) ) count++;
+                if (qrCode.isDark(row + 1, col    ) ) count++;
+                if (qrCode.isDark(row,     col + 1) ) count++;
+                if (qrCode.isDark(row + 1, col + 1) ) count++;
+                if (count === 0 || count === 4) {
+                    lostPoint += 3;
+                }
+            }
+        }
+
+        // LEVEL3
+
+        for (row = 0; row < moduleCount; row++) {
+            for (col = 0; col < moduleCount - 6; col++) {
+                if (qrCode.isDark(row, col) && 
+                        !qrCode.isDark(row, col + 1) && 
+                         qrCode.isDark(row, col + 2) && 
+                         qrCode.isDark(row, col + 3) && 
+                         qrCode.isDark(row, col + 4) && 
+                        !qrCode.isDark(row, col + 5) && 
+                         qrCode.isDark(row, col + 6) ) {
+                    lostPoint += 40;
+                }
+            }
+        }
+
+        for (col = 0; col < moduleCount; col++) {
+            for (row = 0; row < moduleCount - 6; row++) {
+                if (qrCode.isDark(row, col) &&
+                        !qrCode.isDark(row + 1, col) &&
+                         qrCode.isDark(row + 2, col) &&
+                         qrCode.isDark(row + 3, col) &&
+                         qrCode.isDark(row + 4, col) &&
+                        !qrCode.isDark(row + 5, col) &&
+                         qrCode.isDark(row + 6, col) ) {
+                    lostPoint += 40;
+                }
+            }
+        }
+
+        // LEVEL4
+        
+        var darkCount = 0;
+
+        for (col = 0; col < moduleCount; col++) {
+            for (row = 0; row < moduleCount; row++) {
+                if (qrCode.isDark(row, col) ) {
+                    darkCount++;
+                }
+            }
+        }
+        
+        var ratio = Math.abs(100 * darkCount / moduleCount / moduleCount - 50) / 5;
+        lostPoint += ratio * 10;
+
+        return lostPoint;       
+    }
+
+};
+
+module.exports = QRUtil;
+
+};
+defs["index"]=function(module,exports,require){
+//---------------------------------------------------------------------
+// QRCode for JavaScript
+//
+// Copyright (c) 2009 Kazuhiko Arase
+//
+// URL: http://www.d-project.com/
+//
+// Licensed under the MIT license:
+//   http://www.opensource.org/licenses/mit-license.php
+//
+// The word "QR Code" is registered trademark of 
+// DENSO WAVE INCORPORATED
+//   http://www.denso-wave.com/qrcode/faqpatent-e.html
+//
+//---------------------------------------------------------------------
+// Modified to work in node for this project (and some refactoring)
+//---------------------------------------------------------------------
+
+var QR8bitByte = require('./QR8bitByte');
+var QRUtil = require('./QRUtil');
+var QRPolynomial = require('./QRPolynomial');
+var QRRSBlock = require('./QRRSBlock');
+var QRBitBuffer = require('./QRBitBuffer');
+
+function QRCode(typeNumber, errorCorrectLevel) {
+	this.typeNumber = typeNumber;
+	this.errorCorrectLevel = errorCorrectLevel;
+	this.modules = null;
+	this.moduleCount = 0;
+	this.dataCache = null;
+	this.dataList = [];
+}
+
+QRCode.prototype = {
+	
+	addData : function(data) {
+		var newData = new QR8bitByte(data);
+		this.dataList.push(newData);
+		this.dataCache = null;
+	},
+	
+	isDark : function(row, col) {
+		if (row < 0 || this.moduleCount <= row || col < 0 || this.moduleCount <= col) {
+			throw new Error(row + "," + col);
+		}
+		return this.modules[row][col];
+	},
+
+	getModuleCount : function() {
+		return this.moduleCount;
+	},
+	
+	make : function() {
+		// Calculate automatically typeNumber if provided is < 1
+		if (this.typeNumber < 1 ){
+			var typeNumber = 1;
+			for (typeNumber = 1; typeNumber < 40; typeNumber++) {
+				var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, this.errorCorrectLevel);
+
+				var buffer = new QRBitBuffer();
+				var totalDataCount = 0;
+				for (var i = 0; i < rsBlocks.length; i++) {
+					totalDataCount += rsBlocks[i].dataCount;
+				}
+
+				for (var x = 0; x < this.dataList.length; x++) {
+					var data = this.dataList[x];
+					buffer.put(data.mode, 4);
+					buffer.put(data.getLength(), QRUtil.getLengthInBits(data.mode, typeNumber) );
+					data.write(buffer);
+				}
+				if (buffer.getLengthInBits() <= totalDataCount * 8)
+					break;
+			}
+			this.typeNumber = typeNumber;
+		}
+		this.makeImpl(false, this.getBestMaskPattern() );
+	},
+	
+	makeImpl : function(test, maskPattern) {
+		
+		this.moduleCount = this.typeNumber * 4 + 17;
+		this.modules = new Array(this.moduleCount);
+		
+		for (var row = 0; row < this.moduleCount; row++) {
+			
+			this.modules[row] = new Array(this.moduleCount);
+			
+			for (var col = 0; col < this.moduleCount; col++) {
+				this.modules[row][col] = null;//(col + row) % 3;
+			}
+		}
+	
+		this.setupPositionProbePattern(0, 0);
+		this.setupPositionProbePattern(this.moduleCount - 7, 0);
+		this.setupPositionProbePattern(0, this.moduleCount - 7);
+		this.setupPositionAdjustPattern();
+		this.setupTimingPattern();
+		this.setupTypeInfo(test, maskPattern);
+		
+		if (this.typeNumber >= 7) {
+			this.setupTypeNumber(test);
+		}
+	
+		if (this.dataCache === null) {
+			this.dataCache = QRCode.createData(this.typeNumber, this.errorCorrectLevel, this.dataList);
+		}
+	
+		this.mapData(this.dataCache, maskPattern);
+	},
+
+	setupPositionProbePattern : function(row, col)  {
+		
+		for (var r = -1; r <= 7; r++) {
+			
+			if (row + r <= -1 || this.moduleCount <= row + r) continue;
+			
+			for (var c = -1; c <= 7; c++) {
+				
+				if (col + c <= -1 || this.moduleCount <= col + c) continue;
+				
+				if ( (0 <= r && r <= 6 && (c === 0 || c === 6) ) || 
+                     (0 <= c && c <= 6 && (r === 0 || r === 6) ) || 
+                     (2 <= r && r <= 4 && 2 <= c && c <= 4) ) {
+					this.modules[row + r][col + c] = true;
+				} else {
+					this.modules[row + r][col + c] = false;
+				}
+			}		
+		}		
+	},
+	
+	getBestMaskPattern : function() {
+	
+		var minLostPoint = 0;
+		var pattern = 0;
+	
+		for (var i = 0; i < 8; i++) {
+			
+			this.makeImpl(true, i);
+	
+			var lostPoint = QRUtil.getLostPoint(this);
+	
+			if (i === 0 || minLostPoint >  lostPoint) {
+				minLostPoint = lostPoint;
+				pattern = i;
+			}
+		}
+	
+		return pattern;
+	},
+	
+	createMovieClip : function(target_mc, instance_name, depth) {
+	
+		var qr_mc = target_mc.createEmptyMovieClip(instance_name, depth);
+		var cs = 1;
+	
+		this.make();
+
+		for (var row = 0; row < this.modules.length; row++) {
+			
+			var y = row * cs;
+			
+			for (var col = 0; col < this.modules[row].length; col++) {
+	
+				var x = col * cs;
+				var dark = this.modules[row][col];
+			
+				if (dark) {
+					qr_mc.beginFill(0, 100);
+					qr_mc.moveTo(x, y);
+					qr_mc.lineTo(x + cs, y);
+					qr_mc.lineTo(x + cs, y + cs);
+					qr_mc.lineTo(x, y + cs);
+					qr_mc.endFill();
+				}
+			}
+		}
+		
+		return qr_mc;
+	},
+
+	setupTimingPattern : function() {
+		
+		for (var r = 8; r < this.moduleCount - 8; r++) {
+			if (this.modules[r][6] !== null) {
+				continue;
+			}
+			this.modules[r][6] = (r % 2 === 0);
+		}
+	
+		for (var c = 8; c < this.moduleCount - 8; c++) {
+			if (this.modules[6][c] !== null) {
+				continue;
+			}
+			this.modules[6][c] = (c % 2 === 0);
+		}
+	},
+	
+	setupPositionAdjustPattern : function() {
+	
+		var pos = QRUtil.getPatternPosition(this.typeNumber);
+		
+		for (var i = 0; i < pos.length; i++) {
+		
+			for (var j = 0; j < pos.length; j++) {
+			
+				var row = pos[i];
+				var col = pos[j];
+				
+				if (this.modules[row][col] !== null) {
+					continue;
+				}
+				
+				for (var r = -2; r <= 2; r++) {
+				
+					for (var c = -2; c <= 2; c++) {
+					
+						if (Math.abs(r) === 2 || 
+                            Math.abs(c) === 2 ||
+                            (r === 0 && c === 0) ) {
+							this.modules[row + r][col + c] = true;
+						} else {
+							this.modules[row + r][col + c] = false;
+						}
+					}
+				}
+			}
+		}
+	},
+	
+	setupTypeNumber : function(test) {
+	
+		var bits = QRUtil.getBCHTypeNumber(this.typeNumber);
+        var mod;
+	
+		for (var i = 0; i < 18; i++) {
+			mod = (!test && ( (bits >> i) & 1) === 1);
+			this.modules[Math.floor(i / 3)][i % 3 + this.moduleCount - 8 - 3] = mod;
+		}
+	
+		for (var x = 0; x < 18; x++) {
+			mod = (!test && ( (bits >> x) & 1) === 1);
+			this.modules[x % 3 + this.moduleCount - 8 - 3][Math.floor(x / 3)] = mod;
+		}
+	},
+	
+	setupTypeInfo : function(test, maskPattern) {
+	
+		var data = (this.errorCorrectLevel << 3) | maskPattern;
+		var bits = QRUtil.getBCHTypeInfo(data);
+        var mod;
+	
+		// vertical		
+		for (var v = 0; v < 15; v++) {
+	
+			mod = (!test && ( (bits >> v) & 1) === 1);
+	
+			if (v < 6) {
+				this.modules[v][8] = mod;
+			} else if (v < 8) {
+				this.modules[v + 1][8] = mod;
+			} else {
+				this.modules[this.moduleCount - 15 + v][8] = mod;
+			}
+		}
+	
+		// horizontal
+		for (var h = 0; h < 15; h++) {
+	
+			mod = (!test && ( (bits >> h) & 1) === 1);
+			
+			if (h < 8) {
+				this.modules[8][this.moduleCount - h - 1] = mod;
+			} else if (h < 9) {
+				this.modules[8][15 - h - 1 + 1] = mod;
+			} else {
+				this.modules[8][15 - h - 1] = mod;
+			}
+		}
+	
+		// fixed module
+		this.modules[this.moduleCount - 8][8] = (!test);
+	
+	},
+	
+	mapData : function(data, maskPattern) {
+		
+		var inc = -1;
+		var row = this.moduleCount - 1;
+		var bitIndex = 7;
+		var byteIndex = 0;
+		
+		for (var col = this.moduleCount - 1; col > 0; col -= 2) {
+	
+			if (col === 6) col--;
+	
+			while (true) {
+	
+				for (var c = 0; c < 2; c++) {
+					
+					if (this.modules[row][col - c] === null) {
+						
+						var dark = false;
+	
+						if (byteIndex < data.length) {
+							dark = ( ( (data[byteIndex] >>> bitIndex) & 1) === 1);
+						}
+	
+						var mask = QRUtil.getMask(maskPattern, row, col - c);
+	
+						if (mask) {
+							dark = !dark;
+						}
+						
+						this.modules[row][col - c] = dark;
+						bitIndex--;
+	
+						if (bitIndex === -1) {
+							byteIndex++;
+							bitIndex = 7;
+						}
+					}
+				}
+								
+				row += inc;
+	
+				if (row < 0 || this.moduleCount <= row) {
+					row -= inc;
+					inc = -inc;
+					break;
+				}
+			}
+		}
+		
+	}
+
+};
+
+QRCode.PAD0 = 0xEC;
+QRCode.PAD1 = 0x11;
+
+QRCode.createData = function(typeNumber, errorCorrectLevel, dataList) {
+	
+	var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, errorCorrectLevel);
+	
+	var buffer = new QRBitBuffer();
+	
+	for (var i = 0; i < dataList.length; i++) {
+		var data = dataList[i];
+		buffer.put(data.mode, 4);
+		buffer.put(data.getLength(), QRUtil.getLengthInBits(data.mode, typeNumber) );
+		data.write(buffer);
+	}
+
+	// calc num max data.
+	var totalDataCount = 0;
+	for (var x = 0; x < rsBlocks.length; x++) {
+		totalDataCount += rsBlocks[x].dataCount;
+	}
+
+	if (buffer.getLengthInBits() > totalDataCount * 8) {
+		throw new Error("code length overflow. (" + 
+            buffer.getLengthInBits() + 
+            ">" +  
+            totalDataCount * 8 + 
+            ")");
+	}
+
+	// end code
+	if (buffer.getLengthInBits() + 4 <= totalDataCount * 8) {
+		buffer.put(0, 4);
+	}
+
+	// padding
+	while (buffer.getLengthInBits() % 8 !== 0) {
+		buffer.putBit(false);
+	}
+
+	// padding
+	while (true) {
+		
+		if (buffer.getLengthInBits() >= totalDataCount * 8) {
+			break;
+		}
+		buffer.put(QRCode.PAD0, 8);
+		
+		if (buffer.getLengthInBits() >= totalDataCount * 8) {
+			break;
+		}
+		buffer.put(QRCode.PAD1, 8);
+	}
+
+	return QRCode.createBytes(buffer, rsBlocks);
+};
+
+QRCode.createBytes = function(buffer, rsBlocks) {
+
+	var offset = 0;
+	
+	var maxDcCount = 0;
+	var maxEcCount = 0;
+	
+	var dcdata = new Array(rsBlocks.length);
+	var ecdata = new Array(rsBlocks.length);
+	
+	for (var r = 0; r < rsBlocks.length; r++) {
+
+		var dcCount = rsBlocks[r].dataCount;
+		var ecCount = rsBlocks[r].totalCount - dcCount;
+
+		maxDcCount = Math.max(maxDcCount, dcCount);
+		maxEcCount = Math.max(maxEcCount, ecCount);
+		
+		dcdata[r] = new Array(dcCount);
+		
+		for (var i = 0; i < dcdata[r].length; i++) {
+			dcdata[r][i] = 0xff & buffer.buffer[i + offset];
+		}
+		offset += dcCount;
+		
+		var rsPoly = QRUtil.getErrorCorrectPolynomial(ecCount);
+		var rawPoly = new QRPolynomial(dcdata[r], rsPoly.getLength() - 1);
+
+		var modPoly = rawPoly.mod(rsPoly);
+		ecdata[r] = new Array(rsPoly.getLength() - 1);
+		for (var x = 0; x < ecdata[r].length; x++) {
+            var modIndex = x + modPoly.getLength() - ecdata[r].length;
+			ecdata[r][x] = (modIndex >= 0)? modPoly.get(modIndex) : 0;
+		}
+
+	}
+	
+	var totalCodeCount = 0;
+	for (var y = 0; y < rsBlocks.length; y++) {
+		totalCodeCount += rsBlocks[y].totalCount;
+	}
+
+	var data = new Array(totalCodeCount);
+	var index = 0;
+
+	for (var z = 0; z < maxDcCount; z++) {
+		for (var s = 0; s < rsBlocks.length; s++) {
+			if (z < dcdata[s].length) {
+				data[index++] = dcdata[s][z];
+			}
+		}
+	}
+
+	for (var xx = 0; xx < maxEcCount; xx++) {
+		for (var t = 0; t < rsBlocks.length; t++) {
+			if (xx < ecdata[t].length) {
+				data[index++] = ecdata[t][xx];
+			}
+		}
+	}
+
+	return data;
+
+};
+
+module.exports = QRCode;
+
+};
+var cache={};
+function req(n){
+  n=n.replace(/^\.\//,'').replace(/^\.\.\/vendor\/QRCode\//,'').replace(/\.js$/,'');
+  if(cache[n])return cache[n].exports;
+  var m={exports:{}};cache[n]=m;defs[n](m,m.exports,req);return m.exports;
+}
+var QRCode=req('index'),LV={L:1,M:0,Q:3,H:2};
+window.QRLib={
+  make:function(text,level){
+    var u=unescape(encodeURIComponent(text));
+    var q=new QRCode(-1,LV[level]);q.addData(u);q.make();
+    var n=q.getModuleCount();
+    return {count:n,isDark:function(r,c){return q.isDark(r,c)}};
+  }
+};
+})();
+</script>
+<script>
+(function(){
+var I18N={bn:{},en:{},hi:{}};
+(function(){var D={"title": ["QR কোড ডিজাইনার", "QR Code Designer", "QR कोड डिज़ाइनर"], "desc": ["নিজের লিংক দিয়ে রঙিন, ডিজাইন করা QR কোড বানান। ছবির ব্যাকগ্রাউন্ড, লোগো ও স্টাইলসহ ফ্রিতে ডাউনলোড করুন।", "Create colourful, designed QR codes from your own link. Download free with photo backgrounds, logos and styles.", "अपने लिंक से रंगीन, डिज़ाइन किए हुए QR कोड बनाएँ। फ़ोटो बैकग्राउंड, लोगो और स्टाइल के साथ मुफ़्त डाउनलोड करें।"], "brand": ["QR কোড ডিজাইনার", "QR Code Designer", "QR कोड डिज़ाइनर"], "hero_h": ["আপনার নিজের স্টাইলের QR কোড বানান", "Make a QR code in your own style", "अपने अंदाज़ का QR कोड बनाएँ"], "hero_p": ["ফেসবুক, ইউটিউব বা ইনস্টাগ্রামের লিংক দিন। রঙ, ডিজাইন, ছবির ব্যাকগ্রাউন্ড আর লোগো বেছে নিয়ে কয়েক সেকেন্ডে সুন্দর QR কোড তৈরি করুন।", "Add your Facebook, YouTube or Instagram link. Pick colours, a design, a photo background and a logo, and get a beautiful QR code in seconds.", "अपना फ़ेसबुक, यूट्यूब या इंस्टाग्राम लिंक डालें। रंग, डिज़ाइन, फ़ोटो बैकग्राउंड और लोगो चुनकर कुछ ही सेकंड में सुंदर QR कोड बनाएँ।"], "cta": ["এখনই বানান ↓", "Create now ↓", "अभी बनाएँ ↓"], "hero_alt": ["QR কোডের নমুনা", "QR code sample", "QR कोड का नमूना"], "s_h": ["ডিজাইনের নমুনা", "Design samples", "डिज़ाइन के नमूने"], "s_sub": ["এরকম অনেক স্টাইলে আপনার QR বানানো যায়।", "Your QR can be made in many styles like these.", "आपका QR ऐसे कई स्टाइल में बन सकता है।"], "s1": ["গোল ডট", "Round dots", "गोल डॉट"], "s2": ["নরম কোণ", "Soft corners", "नरम कोने"], "s3": ["ক্লাসিক", "Classic", "क्लासिक"], "s4": ["ফাঁকা বক্স", "Spaced boxes", "अलग-अलग बॉक्स"], "how_h": ["কীভাবে কাজ করে", "How it works", "यह कैसे काम करता है"], "n1": ["১", "1", "१"], "n2": ["২", "2", "२"], "n3": ["৩", "3", "३"], "st1_t": ["লিংক দিন", "Add your link", "लिंक डालें"], "st1_d": ["নাম আর আপনার ফেসবুক, ইউটিউব বা যেকোনো লিংক লিখুন।", "Enter your name and your Facebook, YouTube or any other link.", "अपना नाम और अपना फ़ेसबुक, यूट्यूब या कोई भी लिंक लिखें।"], "st2_t": ["সাজিয়ে নিন", "Style it", "सजाएँ"], "st2_d": ["রঙ, ডিজাইন, লোগো আর নিজের ছবির ব্যাকগ্রাউন্ড বেছে নিন।", "Choose colours, a design, a logo and your own photo background.", "रंग, डिज़ाइन, लोगो और अपनी फ़ोटो का बैकग्राउंड चुनें।"], "st3_t": ["ডাউনলোড করুন", "Download", "डाउनलोड करें"], "st3_d": ["ছবিটা সেভ করে Word, Excel বা ছাপার কাজে ব্যবহার করুন।", "Save the image and use it in Word, Excel or for printing.", "तस्वीर सेव करके Word, Excel या प्रिंटिंग के काम में इस्तेमाल करें।"], "why_h": ["কেন এই QR ডিজাইনার", "Why this QR designer", "यह QR डिज़ाइनर क्यों"], "f1_t": ["🎨 নিজের পছন্দের রঙ", "🎨 Your own colours", "🎨 अपनी पसंद के रंग"], "f1_d": ["QR, নাম ও লেখার রঙ আলাদা করে বদলান।", "Change the QR, name and text colours separately.", "QR, नाम और टेक्स्ट के रंग अलग-अलग बदलें।"], "f2_t": ["🖼️ নিজের ছবির ব্যাকগ্রাউন্ড", "🖼️ Your photo as background", "🖼️ अपनी फ़ोटो का बैकग्राउंड"], "f2_d": ["গ্যালারির ছবির উপরেই QR বসান।", "Place the QR right on top of a photo from your gallery.", "गैलरी की फ़ोटो के ऊपर ही QR लगाएँ।"], "f3_t": ["📱 সোশ্যাল লোগো", "📱 Social logos", "📱 सोशल लोगो"], "f3_d": ["ফেসবুক, ইউটিউব, ইনস্টাগ্রামসহ লোগো নামের পাশে।", "Facebook, YouTube, Instagram and more logos next to the name.", "फ़ेसबुक, यूट्यूब, इंस्टाग्राम जैसे लोगो नाम के साथ।"], "f4_t": ["🔒 তথ্য আপনার কাছেই", "🔒 Your data stays with you", "🔒 जानकारी आपके पास ही"], "f4_d": ["আপনার লিংক বা ছবি কোথাও জমা হয় না।", "Your link and photo are never stored anywhere.", "आपका लिंक या फ़ोटो कहीं जमा नहीं होता।"], "f5_t": ["⚡ সাথে সাথে তৈরি", "⚡ Ready instantly", "⚡ तुरंत तैयार"], "f5_d": ["কোনো সাইন-আপ ছাড়াই কয়েক সেকেন্ডে।", "In a few seconds, with no sign-up.", "बिना साइन-अप के कुछ ही सेकंड में।"], "f6_t": ["🔍 স্ক্যানযোগ্য", "🔍 Scannable", "🔍 स्कैन होने लायक"], "f6_d": ["ডিজাইন করলেও QR যেন সব ফোনে খোলে।", "Designed, but still opens on every phone.", "डिज़ाइन के बाद भी QR हर फ़ोन में खुले।"], "mk_h": ["আপনার QR বানান", "Make your QR", "अपना QR बनाएँ"], "mk_sub": ["নিজের লিংক দিন, রঙ, ডিজাইন ও ব্যাকগ্রাউন্ড বেছে নিন, তারপর QR ডাউনলোড করুন।", "Add your link, pick colours, a design and a background, then download the QR.", "अपना लिंक डालें, रंग, डिज़ाइन और बैकग्राउंड चुनें, फिर QR डाउनलोड करें।"], "l_name": ["নাম", "Name", "नाम"], "ph_name": ["যেমন: আজিম শেখ", "e.g. Azim Sheikh", "जैसे: आज़िम शेख़"], "l_nstyle": ["নামের স্টাইল", "Name style", "नाम का स्टाइल"], "l_ncol": ["নামের রঙ", "Name colour", "नाम का रंग"], "lg_hint": ["নামের পাশে বসবে এমন লোগো বেছে নিন। লিংক দিলে নিজে থেকেই ঠিক লোগোটা বেছে নেয়।", "Pick a logo to show next to the name. It is chosen automatically when you add a link.", "नाम के साथ दिखने वाला लोगो चुनें। लिंक डालने पर सही लोगो अपने-आप चुन लिया जाता है।"], "l_link": ["ফেসবুক / ইউটিউব / ইনস্টাগ্রাম লিংক", "Facebook / YouTube / Instagram link", "फ़ेसबुक / यूट्यूब / इंस्टाग्राम लिंक"], "l_note": ["ছোট কিছু লেখা (ঐচ্ছিক)", "A short note (optional)", "छोटा सा टेक्स्ट (वैकल्पिक)"], "ph_note": ["যেমন: আমাকে ফলো করুন", "e.g. Follow me", "जैसे: मुझे फ़ॉलो करें"], "l_tcol": ["লেখার রঙ", "Text colour", "टेक्स्ट का रंग"], "h_design": ["ডিজাইন বেছে নিন", "Choose a design", "डिज़ाइन चुनें"], "h_color": ["রঙ বেছে নিন", "Choose colours", "रंग चुनें"], "c_qr": ["QR-এর রঙ", "QR colour", "QR का रंग"], "c_bg": ["পেছনের রঙ", "Background colour", "पीछे का रंग"], "h_bgd": ["ব্যাকগ্রাউন্ড", "Background", "बैकग्राउंड"], "bg_plain": ["সাধারণ", "Plain", "सादा"], "bg_grad": ["রঙিন গ্রেডিয়েন্ট", "Colour gradient", "रंगीन ग्रेडिएंट"], "bg_photo": ["নিজের ছবি", "Your photo", "अपनी फ़ोटो"], "drop_t": ["🖼️ ট্যাপ করে গ্যালারি থেকে ছবি বেছে নিন", "🖼️ Tap to pick a photo from your gallery", "🖼️ टैप करके गैलरी से फ़ोटो चुनें"], "drop_d": ["একসাথে অনেক ছবি বাছা যায়, নিচে থেকে একটা ট্যাপ করে ব্যবহার করুন", "You can pick several photos; tap one below to use it", "एक साथ कई फ़ोटो चुन सकते हैं, नीचे से किसी एक पर टैप करके इस्तेमाल करें"], "phint": ["QR সরাসরি আপনার ছবির উপরেই বসবে, ছবি QR-এর ফাঁকে ফাঁকে দেখা যাবে।", "The QR sits directly on your photo, and the photo shows through its gaps.", "QR सीधे आपकी फ़ोटो के ऊपर बैठेगा और फ़ोटो उसके बीच-बीच में दिखेगी।"], "l_veil": ["ছবি/রঙ কতটা হালকা হবে (স্ক্যানের জন্য)", "How light the photo/colour should be (for scanning)", "फ़ोटो/रंग कितना हल्का हो (स्कैन के लिए)"], "chk_halo": ["লেখার পেছনে আউটলাইন রাখুন", "Keep an outline behind the text", "टेक्स्ट के पीछे आउटलाइन रखें"], "veil_hint": ["QR পরিষ্কার না দেখালে স্লাইডার ডানে সরিয়ে ছবি আরও হালকা করুন। পেছনের রঙটাই হালকা করার রঙ।", "If the QR is not clear, move the slider right to lighten the photo more. The lightening colour is your background colour.", "अगर QR साफ़ न दिखे तो स्लाइडर को दाईं ओर खिसकाकर फ़ोटो और हल्की करें। हल्का करने का रंग वही है जो आपने पीछे का रंग चुना है।"], "go": ["QR কোড তৈরি করুন", "Create QR code", "QR कोड बनाएँ"], "ph": ["এখানে আপনার QR কোড দেখা যাবে", "Your QR code will appear here", "आपका QR कोड यहाँ दिखेगा"], "dl": ["PNG ডাউনলোড করুন", "Download PNG", "PNG डाउनलोड करें"], "reset": ["নতুন তৈরি করুন", "Make a new one", "नया बनाएँ"], "hint": ["স্ক্যান করলে সরাসরি আপনার লিংক খুলবে। নাম ও লেখা QR ছবির নিচে ছাপা থাকবে।", "Scanning opens your link directly. Your name and note are printed below the QR image.", "स्कैन करने पर सीधे आपका लिंक खुलेगा। नाम और टेक्स्ट QR की तस्वीर के नीचे छपे रहेंगे।"], "foot": ["© QR কোড ডিজাইনার", "© QR Code Designer", "© QR कोड डिज़ाइनर"], "foot_priv": ["প্রাইভেসি পলিসি", "Privacy Policy", "प्राइवेसी पॉलिसी"], "none_logo": ["কিছু না", "None", "कोई नहीं"], "lg_fb": ["ফেসবুক", "Facebook", "फ़ेसबुक"], "lg_yt": ["ইউটিউব", "YouTube", "यूट्यूब"], "lg_ig": ["ইনস্টাগ্রাম", "Instagram", "इंस्टाग्राम"], "lg_x": ["X / টুইটার", "X / Twitter", "X / ट्विटर"], "lg_sc": ["স্ন্যাপচ্যাট", "Snapchat", "स्नैपचैट"], "ns_plain": ["সাধারণ", "Plain", "सादा"], "ns_bold": ["বোল্ড", "Bold", "बोल्ड"], "ns_script": ["ক্যালিগ্রাফি", "Calligraphy", "कैलिग्राफ़ी"], "ns_serif": ["ক্লাসিক", "Classic", "क्लासिक"], "chip": ["আজিম", "Azim", "आज़िम"], "col": ["রঙ", "Colour", "रंग"], "grad_al": ["গ্রেডিয়েন্ট", "Gradient", "ग्रेडिएंट"], "th_alt": ["ব্যাকগ্রাউন্ড ছবি", "Background photo", "बैकग्राउंड फ़ोटो"], "own_col_al": ["নিজের পছন্দের রঙ", "Pick your own colour", "अपनी पसंद का रंग"], "e_img": ["একটা ছবি পড়া যায়নি, অন্য ছবি দিন।", "One photo could not be read. Please pick another.", "एक फ़ोटो पढ़ी नहीं जा सकी, कोई दूसरी फ़ोटो चुनें।"], "e_name": ["আপনার নাম লিখুন।", "Please enter your name.", "कृपया अपना नाम लिखें।"], "e_need": ["লিংক বা কিছু লেখা দিন।", "Please add a link or some text.", "कृपया लिंक या कुछ टेक्स्ट डालें।"], "e_link": ["সঠিক লিংক দিন।", "Please enter a valid link.", "कृपया सही लिंक डालें।"], "e_big": ["লেখা বা লিংক অনেক বড়, ছোট করুন।", "The text or link is too long. Please shorten it.", "टेक्स्ट या लिंक बहुत लंबा है, छोटा करें।"], "warn1": ["সতর্কতা: QR-এর রঙ পেছনের চেয়ে গাঢ় হলে সব ফোনে স্ক্যান হয়।", "Warning: the QR colour should be darker than the background so every phone can scan it.", "चेतावनी: QR का रंग पीछे के रंग से गहरा हो तो हर फ़ोन में स्कैन होता है।"], "warn2": ["সতর্কতা: দুই রঙের পার্থক্য কম, স্ক্যান নাও হতে পারে। আরও গাঢ় ও হালকা রঙ নিন।", "Warning: the two colours are too close, so scanning may fail. Pick a darker and a lighter colour.", "चेतावनी: दोनों रंगों में अंतर कम है, स्कैन न भी हो सकता है। ज़्यादा गहरा और ज़्यादा हल्का रंग चुनें।"], "share_t": ["QR কোড", "QR code", "QR कोड"], "dl_fail": ["সরাসরি ডাউনলোড হয়নি। QR ছবির উপর চেপে ধরে (বা রাইট-ক্লিক করে) ছবি সেভ করুন।", "The download did not start. Press and hold (or right-click) the QR image and save it.", "सीधे डाउनलोड नहीं हुआ। QR की तस्वीर पर देर तक दबाएँ (या राइट-क्लिक करें) और सेव करें।"], "sn_h_name": ["আপনার নাম", "Your name", "आपका नाम"], "sn_note": ["আমাকে ফলো করুন", "Follow me", "मुझे फ़ॉलो करें"], "sn1_name": ["আজিম শেখ", "Azim Sheikh", "आज़िम शेख़"], "sn2_name": ["মিতা রহমান", "Meeta Rahman", "मीता रहमान"], "sn2_note": ["আমার পেজ", "My page", "मेरा पेज"], "sn3_name": ["আমার চ্যানেল", "My channel", "मेरा चैनल"], "sn3_note": ["সাবস্ক্রাইব করুন", "Subscribe", "सब्सक्राइब करें"], "sn4_name": ["রাহুল", "Rahul", "राहुल"], "sn4_note": ["ফলো করুন", "Follow", "फ़ॉलो करें"], "g_welcome": ["স্বাগতম", "Welcome", "स्वागत है"], "g_night": ["শুভ রাত্রি", "Good night", "शुभ रात्रि"], "g_morning": ["শুভ সকাল", "Good morning", "शुभ प्रभात"], "g_noon": ["শুভ দুপুর", "Good afternoon", "शुभ दोपहर"], "g_aft": ["শুভ বিকাল", "Good afternoon", "शुभ अपराह्न"], "g_eve": ["শুভ সন্ধ্যা", "Good evening", "शुभ संध्या"], "pv_h": ["প্রাইভেসি পলিসি", "Privacy Policy", "प्राइवेसी पॉलिसी"], "pv1": ["QR কোড ডিজাইনার আপনার কোনো ব্যক্তিগত তথ্য সংগ্রহ, জমা বা কোথাও পাঠায় না।", "QR Code Designer does not collect, store or send any of your personal information anywhere.", "QR कोड डिज़ाइनर आपकी कोई निजी जानकारी इकट्ठा, जमा या कहीं भेजता नहीं है।"], "pv2": ["আপনি যে নাম, লিংক বা লেখা দেন এবং যে ছবি বেছে নেন, সবকিছু শুধু আপনার ফোনের ভেতরেই প্রক্রিয়া হয়। QR কোড আপনার ডিভাইসেই তৈরি হয়।", "The name, link and text you enter and the photo you pick are processed only on your own device. The QR code is created on your device.", "आप जो नाम, लिंक या टेक्स्ट डालते हैं और जो फ़ोटो चुनते हैं, सब कुछ सिर्फ़ आपके डिवाइस में ही प्रोसेस होता है। QR कोड आपके डिवाइस पर ही बनता है।"], "pv3": ["সাইট বা অ্যাপ আপনার গ্যালারির ছবি শুধু তখনই খোলে যখন আপনি নিজে ব্যাকগ্রাউন্ডের জন্য ছবি বেছে নেন। সেই ছবি কোথাও আপলোড হয় না।", "The site or app opens a photo from your gallery only when you choose one yourself for the background. That photo is never uploaded anywhere.", "साइट या ऐप आपकी गैलरी की फ़ोटो तभी खोलता है जब आप खुद बैकग्राउंड के लिए फ़ोटो चुनते हैं। वह फ़ोटो कहीं अपलोड नहीं होती।"], "pv4": ["নামের স্টাইলের জন্য Google Fonts থেকে ফন্ট নামতে পারে। তখন সাধারণ ইন্টারনেট সংযোগের মতো আপনার আইপি ঠিকানা Google-এর কাছে যেতে পারে।", "Fonts for the name styles may be downloaded from Google Fonts. As with any internet connection, your IP address may then reach Google.", "नाम के स्टाइल के लिए Google Fonts से फ़ॉन्ट डाउनलोड हो सकते हैं। तब, किसी भी इंटरनेट कनेक्शन की तरह, आपका आईपी पता Google तक पहुँच सकता है।"], "pv5": ["এখানে কোনো বিজ্ঞাপন, অ্যানালিটিক্স বা ট্র্যাকিং নেই।", "There are no ads, analytics or tracking here.", "यहाँ कोई विज्ञापन, एनालिटिक्स या ट्रैकिंग नहीं है।"], "pv_c": ["যোগাযোগ:", "Contact:", "संपर्क:"], "pv_e": ["আপনার ইমেইল ঠিকানা এখানে লিখুন", "write your email address here", "अपना ईमेल पता यहाँ लिखें"], "pv_back": ["← হোমে ফিরুন", "← Back to home", "← होम पर वापस"]};var L=["bn","en","hi"];Object.keys(D).forEach(function(k){for(var i=0;i<3;i++)I18N[L[i]][k]=D[k][i]})})();
+  var $=function(i){return document.getElementById(i)};
+  // এখানে নিজের ইমেইল ঠিকানা লিখুন / Write your email address here / यहाँ अपना ईमेल पता लिखें
+  var CONTACT_EMAIL="";
+  var LANG="bn";
+  (function(){
+    var s=null;try{s=localStorage.getItem("qrd_lang")}catch(e){}
+    if(s&&I18N[s]){LANG=s;return}
+    var n=((navigator.languages&&navigator.languages[0])||navigator.language||"bn").toLowerCase();
+    LANG=n.indexOf("hi")===0?"hi":n.indexOf("en")===0?"en":"bn";
+  })();
+  function T(k){return (I18N[LANG]&&I18N[LANG][k])||I18N.bn[k]||k}
+
+  var STYLES=[["classic","s3"],["dots","s1"],["soft","s2"],["mini","s4"]];
+  var PRESETS=[["#111827","#ffffff"],["#1d4ed8","#ffffff"],["#047857","#ecfdf5"],["#be123c","#fff1f2"],["#7c3aed","#f5f3ff"],["#c2410c","#fff7ed"],["#0e7490","#ecfeff"],["#14532d","#fef9c3"]];
+  var style="dots",made=false,payload=null;
+
+  function matrix(text){
+    var levels=["H","Q","M","L"];
+    for(var i=0;i<levels.length;i++){
+      try{
+        var q=QRLib.make(text,levels[i]),n=q.count,g=[];
+        for(var r=0;r<n;r++){g[r]=[];for(var c=0;c<n;c++)g[r][c]=q.isDark(r,c)}
+        return g;
+      }catch(e){}
+    }
+    return null;
+  }
+  function rr(x,_,X,Y,w,h,r){
+    x.beginPath();x.moveTo(X+r,Y);x.arcTo(X+w,Y,X+w,Y+h,r);x.arcTo(X+w,Y+h,X,Y+h,r);x.arcTo(X,Y+h,X,Y,r);x.arcTo(X,Y,X+w,Y,r);x.closePath();
+  }
+  var FANCY=false,PAINT=null,HALO="#fff";
+  function rrp(x,X,Y,w,h,r){x.moveTo(X+r,Y);x.arcTo(X+w,Y,X+w,Y+h,r);x.arcTo(X+w,Y+h,X,Y+h,r);x.arcTo(X,Y+h,X,Y,r);x.arcTo(X,Y,X+w,Y,r);x.closePath()}
+  function finder(x,ox,oy,ms,st,fg,bg){
+    var round=st==="dots"?1.5:st==="soft"?1.5:0;
+    x.fillStyle=fg;
+    if(FANCY){
+      x.fillStyle=bg;x.beginPath();rrp(x,ox-ms*0.6,oy-ms*0.6,8.2*ms,8.2*ms,(round?2.2:0.4)*ms);x.fill();
+      x.fillStyle=fg;
+      x.beginPath();rrp(x,ox,oy,7*ms,7*ms,round*ms);rrp(x,ox+ms,oy+ms,5*ms,5*ms,Math.max(0,round-1)*ms);x.fill("evenodd");
+      x.beginPath();rrp(x,ox+2*ms,oy+2*ms,3*ms,3*ms,(round?1.5:0)*ms);x.fill();
+      return;
+    }
+    rr(x,0,ox,oy,7*ms,7*ms,round*ms);x.fill();
+    x.fillStyle=bg;rr(x,0,ox+ms,oy+ms,5*ms,5*ms,Math.max(0,round-1)*ms);x.fill();
+    x.fillStyle=fg;rr(x,0,ox+2*ms,oy+2*ms,3*ms,3*ms,(round?1.5:0)*ms);x.fill();
+  }
+  function badge(x,px,py,s,fill){x.fillStyle=fill;x.beginPath();rrp(x,px,py,s,s,s*0.22);x.fill()}
+  function drawLogo(x,k,px,py,s){
+    x.save();x.textAlign="center";x.textBaseline="alphabetic";
+    if(k==="fb"){
+      badge(x,px,py,s,"#1877F2");x.fillStyle="#fff";x.font="700 "+(s*0.9)+"px Arial,Helvetica,sans-serif";x.textAlign="left";x.textBaseline="alphabetic";
+      var mm=x.measureText("f"),bw=mm.actualBoundingBoxLeft+mm.actualBoundingBoxRight,ba=mm.actualBoundingBoxAscent,bd=mm.actualBoundingBoxDescent;
+      x.fillText("f",px+(s-bw)/2+mm.actualBoundingBoxLeft,py+(s-(ba+bd))/2+ba);
+    }else if(k==="yt"){
+      x.fillStyle="#FF0000";x.beginPath();rrp(x,px,py+s*0.14,s,s*0.72,s*0.2);x.fill();
+      x.fillStyle="#fff";x.beginPath();x.moveTo(px+s*0.4,py+s*0.3);x.lineTo(px+s*0.4,py+s*0.7);x.lineTo(px+s*0.72,py+s*0.5);x.closePath();x.fill();
+    }else if(k==="ig"){
+      var g=x.createLinearGradient(px,py+s,px+s,py);g.addColorStop(0,"#FEDA75");g.addColorStop(0.35,"#FA7E1E");g.addColorStop(0.65,"#D62976");g.addColorStop(1,"#4F5BD5");
+      badge(x,px,py,s,g);x.strokeStyle="#fff";x.fillStyle="#fff";x.lineWidth=s*0.085;
+      x.beginPath();rrp(x,px+s*0.2,py+s*0.2,s*0.6,s*0.6,s*0.18);x.stroke();
+      x.beginPath();x.arc(px+s*0.5,py+s*0.5,s*0.145,0,Math.PI*2);x.stroke();
+      x.beginPath();x.arc(px+s*0.69,py+s*0.31,s*0.04,0,Math.PI*2);x.fill();
+    }else if(k==="x"){
+      badge(x,px,py,s,"#000");x.strokeStyle="#fff";x.lineCap="round";
+      x.lineWidth=s*0.1;x.beginPath();x.moveTo(px+s*0.27,py+s*0.25);x.lineTo(px+s*0.73,py+s*0.75);x.stroke();
+      x.lineWidth=s*0.06;x.beginPath();x.moveTo(px+s*0.73,py+s*0.25);x.lineTo(px+s*0.27,py+s*0.75);x.stroke();
+    }else if(k==="sc"){
+      badge(x,px,py,s,"#FFFC00");
+      x.beginPath();x.moveTo(px+s*0.27,py+s*0.75);x.lineTo(px+s*0.27,py+s*0.44);x.arc(px+s*0.5,py+s*0.44,s*0.23,Math.PI,0);
+      x.lineTo(px+s*0.73,py+s*0.75);x.quadraticCurveTo(px+s*0.65,py+s*0.86,px+s*0.57,py+s*0.75);x.quadraticCurveTo(px+s*0.5,py+s*0.86,px+s*0.43,py+s*0.75);x.quadraticCurveTo(px+s*0.35,py+s*0.86,px+s*0.27,py+s*0.75);x.closePath();
+      x.fillStyle="#fff";x.fill();x.strokeStyle="#111";x.lineWidth=s*0.045;x.lineJoin="round";x.stroke();
+      x.fillStyle="#111";x.beginPath();x.arc(px+s*0.43,py+s*0.46,s*0.03,0,Math.PI*2);x.fill();x.beginPath();x.arc(px+s*0.57,py+s*0.46,s*0.03,0,Math.PI*2);x.fill();
+    }
+    x.restore();
+  }
+  var LOGO="",NSTYLE="plain",NCOL=null,TCOL=null;
+  var NSTY={plain:["700","'Noto Sans Bengali','Noto Sans Devanagari',sans-serif",1],bold:["800","'Baloo Da 2','Baloo 2','Noto Sans Bengali','Noto Sans Devanagari',sans-serif",1.08],script:["400","'Galada','Kalam','Noto Sans Bengali','Noto Sans Devanagari',cursive",1.25],serif:["700","'Noto Serif Bengali','Noto Serif Devanagari',serif",1]};
+  function nameFont(fs){var t=NSTY[NSTYLE];return t[0]+" "+fs+"px "+t[1]}
+  function txt(x,t,px,py,mw){
+    if(FANCY&&$("halo").checked){var tc=x.fillStyle;x.save();x.lineJoin="round";x.lineWidth=8;x.strokeStyle=(typeof tc==="string"&&tc[0]==="#"&&lum(tc)>0.45)?"rgba(0,0,0,0.6)":HALO;x.strokeText(t,px,py,mw);x.restore()}
+    x.fillText(t,px,py,mw);
+  }
+  function draw(cv,g,st,fg,bg,name,note,pad,qs){
+    var n=g.length,ms=Math.max(2,Math.floor(qs/n)),size=ms*n;
+    var W=size+pad*2;
+    var x=cv.getContext("2d");
+    // measure text
+    var lines=[];
+    x.font="700 "+Math.round(W*0.062)+"px 'Noto Sans Bengali','Noto Sans Devanagari',sans-serif";
+    var nameFs=Math.round(W*0.062*NSTY[NSTYLE][2]),lsz=Math.round(nameFs*1.3),nameH=name?Math.max(nameFs,LOGO?lsz:0)+14:0;
+    var noteSize=Math.round(W*0.042);
+    x.font="400 "+noteSize+"px 'Noto Sans Bengali','Noto Sans Devanagari',sans-serif";
+    if(note){
+      var words=note.split(/\s+/),cur="";
+      words.forEach(function(w){var t=cur?cur+" "+w:w;if(x.measureText(t).width>W-pad*2&&cur){lines.push(cur);cur=w}else cur=t});
+      if(cur)lines.push(cur);
+      lines=lines.slice(0,4);
+    }
+    var textH=(name||lines.length)?(nameH+lines.length*(noteSize+8)+10):0;
+    cv.width=W;cv.height=pad+size+pad+textH-(textH?Math.round(pad/2):0);
+    x=cv.getContext("2d");
+    if(PAINT){PAINT(x,cv.width,cv.height)}else{x.fillStyle=bg;x.fillRect(0,0,cv.width,cv.height)}
+    var ox=pad,oy=pad;
+    x.fillStyle=fg;
+    for(var r=0;r<n;r++)for(var c=0;c<n;c++){
+      if(!g[r][c])continue;
+      if((r<7&&c<7)||(r<7&&c>=n-7)||(r>=n-7&&c<7))continue;
+      var px=ox+c*ms,py=oy+r*ms;
+      if(st==="dots"){x.beginPath();x.arc(px+ms/2,py+ms/2,ms*0.5,0,Math.PI*2);x.fill()}
+      else if(st==="soft"){rr(x,0,px,py,ms,ms,ms*0.38);x.fill()}
+      else if(st==="mini"){var s=ms*0.78,o=(ms-s)/2;x.fillRect(px+o,py+o,s,s)}
+      else{x.fillRect(px,py,ms+0.6,ms+0.6)}
+    }
+    finder(x,ox,oy,ms,st,fg,bg);
+    finder(x,ox+(n-7)*ms,oy,ms,st,fg,bg);
+    finder(x,ox,oy+(n-7)*ms,ms,st,fg,bg);
+    // text
+    x.fillStyle=fg;x.textAlign="center";x.textBaseline="top";
+    var ty=oy+size+Math.round(pad/2);
+    if(name){
+      x.font=nameFont(nameFs);x.fillStyle=NCOL||fg;
+      if(LOGO){
+        var gap=Math.round(nameFs*0.4),nw=Math.min(x.measureText(name).width,W-pad-lsz-gap),left=(W-(lsz+gap+nw))/2;
+        x.textAlign="left";txt(x,name,left,ty,nw);x.textAlign="center";
+        drawLogo(x,LOGO,left+nw+gap,ty+nameFs/2-lsz/2+2,lsz);
+      }else{txt(x,name,W/2,ty,W-pad)}
+      ty+=nameH;
+    }
+    x.font="400 "+noteSize+"px 'Noto Sans Bengali','Noto Sans Devanagari',sans-serif";x.fillStyle=TCOL||fg;
+    lines.forEach(function(l){txt(x,l,W/2,ty,W-pad);ty+=noteSize+8});
+  }
+
+  // style thumbnails
+  var sample=matrix("https://example.com/sample");
+  STYLES.forEach(function(s){
+    var b=document.createElement("button");b.type="button";b.className="st"+(s[0]===style?" on":"");b.dataset.k=s[0];
+    var c=document.createElement("canvas");
+    var t=document.createElement("span");t.setAttribute("data-i18n",s[1]);t.textContent=T(s[1]);
+    b.appendChild(c);b.appendChild(t);$("styles").appendChild(b);
+    if(sample){draw(c,sample,s[0],"#111827","#ffffff","","",6,150)}
+    b.addEventListener("click",function(){
+      style=s[0];[].forEach.call(document.querySelectorAll(".st"),function(e){e.classList.toggle("on",e===b)});
+      if(made)redraw();
+    });
+  });
+  PRESETS.forEach(function(p,i){
+    var b=document.createElement("button");b.type="button";b.className="dot";b.style.setProperty("--f",p[0]);b.style.setProperty("--b",p[1]);
+    b.setAttribute("aria-label",T("col")+" "+(i+1));
+    b.innerHTML="<i></i><b></b>";$("sw").appendChild(b);
+    b.addEventListener("click",function(){
+      $("cf").value=p[0];$("cb").value=p[1];
+      [].forEach.call(document.querySelectorAll(".dot"),function(e){e.classList.toggle("on",e===b)});
+      colorsChanged();
+    });
+  });
+  function lum(h){
+    var v=[1,3,5].map(function(i){var c=parseInt(h.substr(i,2),16)/255;return c<=0.03928?c/12.92:Math.pow((c+0.055)/1.055,2.4)});
+    return 0.2126*v[0]+0.7152*v[1]+0.0722*v[2];
+  }
+  function colorsChanged(){
+    var f=$("cf").value,b=$("cb").value;
+    var l1=lum(f),l2=lum(b),ratio=(Math.max(l1,l2)+0.05)/(Math.min(l1,l2)+0.05);
+    $("warn").textContent=l1>l2?T("warn1"):(ratio<3?T("warn2"):"");
+    if(made)redraw();
+  }
+  $("cf").addEventListener("input",function(){[].forEach.call(document.querySelectorAll(".dot"),function(e){e.classList.remove("on")});colorsChanged()});
+  $("cb").addEventListener("input",function(){[].forEach.call(document.querySelectorAll(".dot"),function(e){e.classList.remove("on")});colorsChanged()});
+
+  var GRADS=[["#f97316","#ec4899"],["#06b6d4","#3b82f6"],["#10b981","#84cc16"],["#8b5cf6","#ec4899"],["#facc15","#ef4444"],["#0f172a","#334155"]];
+  var bgMode="plain",gi=0,imgs=[],ii=-1;
+  function rgba(h,a){return "rgba("+parseInt(h.substr(1,2),16)+","+parseInt(h.substr(3,2),16)+","+parseInt(h.substr(5,2),16)+","+a+")"}
+  function redraw(){
+    var fg=$("cf").value,bg=$("cb").value;
+    FANCY=(bgMode==="grad")||(bgMode==="photo"&&ii>=0);
+    HALO=rgba(bg,0.9);LOGO=logoKey;NCOL=ncol;TCOL=tcol;
+    PAINT=FANCY?function(x,W,H){
+      if(bgMode==="grad"){
+        var g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,GRADS[gi][0]);g.addColorStop(1,GRADS[gi][1]);
+        x.fillStyle=g;x.fillRect(0,0,W,H);
+      }else{
+        var im=imgs[ii],k=Math.max(W/im.naturalWidth,H/im.naturalHeight),w=im.naturalWidth*k,h=im.naturalHeight*k;
+        x.drawImage(im,(W-w)/2,(H-h)/2,w,h);
+      }
+      x.fillStyle=rgba(bg,$("veil").value/100);x.fillRect(0,0,W,H);
+    }:null;
+    draw($("cv"),payload.g,style,fg,bg,payload.name,payload.note,48,640);
+    PAINT=null;FANCY=false;
+  }
+  (function(){
+    Object.keys(NSTY).forEach(function(k){
+      var b=document.createElement("button");b.type="button";b.className="lgb"+(k===NSTYLE?" on":"");b.dataset.k=k;
+      b.style.fontFamily=NSTY[k][1];b.style.fontWeight=NSTY[k][0];b.style.fontSize="1.05rem";b.style.padding="3px 12px";b.dataset.ns=k;b.textContent=T("chip")+" Az";
+      b.title=T("ns_"+k);b.setAttribute("aria-label",T("ns_"+k));
+      b.addEventListener("click",function(){NSTYLE=k;[].forEach.call($("ns").children,function(e){e.classList.toggle("on",e===b)});if(made)redraw()});
+      $("ns").appendChild(b);
+    });
+    var fl=Object.keys(NSTY).map(function(k){return NSTY[k][0]+" 40px "+NSTY[k][1]});
+    var go=function(){if(document.fonts&&document.fonts.load){Promise.all(fl.map(function(f){return document.fonts.load(f,"আজিম आज़िम Az")})).then(function(){if(made)redraw()}).catch(function(){})}};
+    go();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){if(made)redraw()});
+  })();
+  var ncol=null,tcol=null;
+  function colorRow(id,set){
+    var box=$(id),SW=["#111827","#1d4ed8","#be123c","#047857","#7c3aed","#ea580c","#ffffff"];
+    var auto=document.createElement("button");auto.type="button";auto.className="lgb on";auto.setAttribute("data-i18n","c_qr");auto.textContent=T("c_qr");box.appendChild(auto);
+    var inp=document.createElement("input");inp.type="color";inp.value="#111827";inp.setAttribute("aria-label",T("own_col_al"));
+    function mark(el){[].forEach.call(box.querySelectorAll(".lgb,.cs"),function(e){e.classList.toggle("on",e===el)})}
+    auto.addEventListener("click",function(){mark(auto);set(null)});
+    SW.forEach(function(c){
+      var b=document.createElement("button");b.type="button";b.className="cs";b.style.background=c;b.setAttribute("aria-label",T("col")+" "+c);
+      b.addEventListener("click",function(){mark(b);inp.value=c;set(c)});box.appendChild(b);
+    });
+    inp.addEventListener("input",function(){mark(null);set(inp.value)});
+    box.appendChild(inp);
+  }
+  colorRow("ncr",function(c){ncol=c;if(made)redraw()});
+  colorRow("tcr",function(c){tcol=c;if(made)redraw()});
+  var logoKey="",logoManual=false,LNAMES=[["fb","lg_fb"],["yt","lg_yt"],["ig","lg_ig"],["x","lg_x"],["sc","lg_sc"]];
+  function pickLogo(k,manual){
+    logoKey=k;if(manual)logoManual=true;
+    [].forEach.call($("lg").children,function(e){e.classList.toggle("on",e.dataset.k===k)});
+    if(made)redraw();
+  }
+  (function(){
+    var none=document.createElement("button");none.type="button";none.className="lgb on";none.dataset.k="";none.setAttribute("data-i18n","none_logo");none.textContent=T("none_logo");
+    none.addEventListener("click",function(){pickLogo("",true)});$("lg").appendChild(none);
+    LNAMES.forEach(function(p){
+      var b=document.createElement("button");b.type="button";b.className="lgb";b.dataset.k=p[0];b.dataset.lg=p[1];b.title=T(p[1]);b.setAttribute("aria-label",T(p[1]));
+      var c=document.createElement("canvas");c.width=c.height=68;drawLogo(c.getContext("2d"),p[0],0,0,68);
+      b.appendChild(c);b.addEventListener("click",function(){pickLogo(p[0],true)});$("lg").appendChild(b);
+    });
+  })();
+  function detect(l){
+    l=l.toLowerCase();
+    if(/(^|[\/.@])(facebook\.com|fb\.com|fb\.me|fb\.watch)/.test(l))return"fb";
+    if(/(youtube\.com|youtu\.be)/.test(l))return"yt";
+    if(/instagram\.com|instagr\.am/.test(l))return"ig";
+    if(/(^|[\/.@])(twitter\.com|x\.com)/.test(l))return"x";
+    if(/snapchat\.com/.test(l))return"sc";
+    return"";
+  }
+  $("l").addEventListener("input",function(){
+    if(logoManual)return;
+    var k=detect(this.value);if(k!==logoKey)pickLogo(k,false);
+  });
+  function setMode(m){
+    bgMode=m;
+    [].forEach.call(document.querySelectorAll(".bgb"),function(b){b.classList.toggle("on",b.dataset.m===m)});
+    $("bgg").classList.toggle("hide",m!=="grad");$("bgp").classList.toggle("hide",m!=="photo");$("veilbox").classList.toggle("hide",m==="plain");
+    if(made)redraw();
+  }
+  [].forEach.call(document.querySelectorAll(".bgb"),function(b){b.addEventListener("click",function(){setMode(b.dataset.m)})});
+  $("halo").addEventListener("change",function(){if(made)redraw()});
+  $("veil").addEventListener("input",function(){if(made)redraw()});
+  GRADS.forEach(function(p,i){
+    var b=document.createElement("button");b.type="button";b.className="dot g"+(i===0?" on":"");
+    b.style.setProperty("--b","linear-gradient(135deg,"+p[0]+","+p[1]+")");b.setAttribute("aria-label",T("grad_al")+" "+(i+1));
+    b.innerHTML="<i></i>";$("bgg").appendChild(b);
+    b.addEventListener("click",function(){
+      gi=i;[].forEach.call($("bgg").children,function(e){e.classList.toggle("on",e===b)});if(made)redraw();
+    });
+  });
+  function selectImg(i){
+    ii=i;[].forEach.call($("thumbs").children,function(e,j){e.classList.toggle("on",j===i)});
+    if(made)redraw();
+  }
+  $("file").addEventListener("change",function(){
+    var fs=[].slice.call(this.files||[]);
+    fs.forEach(function(f){
+      var u=URL.createObjectURL(f),im=new Image();
+      im.onload=function(){
+        imgs.push(im);var t=document.createElement("img");t.className="th";t.src=u;t.alt=T("th_alt");
+        var idx=imgs.length-1;t.addEventListener("click",function(){selectImg(idx)});
+        $("thumbs").appendChild(t);selectImg(idx);
+      };
+      im.onerror=function(){$("phint").textContent=T("e_img")};
+      im.src=u;
+    });
+  });
+  $("go").addEventListener("click",function(){
+    $("err").textContent="";
+    var name=$("n").value.trim(),link=$("l").value.trim(),note=$("t").value.trim();
+    if(!name){$("err").textContent=T("e_name");return}
+    if(!link&&!note){$("err").textContent=T("e_need");return}
+    var text;
+    if(link){
+      if(!/^https?:\/\//i.test(link)){link="https://"+link}
+      if(!/^https?:\/\/[^\s\/]+\.[^\s\/]+/i.test(link)){$("err").textContent=T("e_link");return}
+      text=link;
+    }else{text=name+"\n"+note}
+    var g=matrix(text);
+    if(!g){$("err").textContent=T("e_big");return}
+    payload={g:g,name:name,note:note};made=true;
+    $("ph").style.display="none";$("out").style.display="block";
+    redraw();
+  });
+  $("reset").addEventListener("click",function(){
+    $("n").value="";$("l").value="";$("t").value="";made=false;logoManual=false;pickLogo("",false);ncol=null;tcol=null;[].forEach.call(document.querySelectorAll("#ncr .lgb,#tcr .lgb"),function(e){e.click()});
+    $("out").style.display="none";$("ph").style.display="block";
+  });
+  function fname(){return "qr-"+(payload.name.replace(/[^A-Za-z0-9]+/g,"-").replace(/^-+|-+$/g,"")||"code")+".png"}
+  function saveBlob(blob,name){
+    var C=window.Capacitor,P=C&&C.Plugins;
+    if(C&&C.isNativePlatform&&C.isNativePlatform()&&P&&P.Filesystem&&P.Share){
+      return new Promise(function(res,rej){
+        var fr=new FileReader();
+        fr.onload=function(){
+          var b64=String(fr.result).split(",")[1];
+          P.Filesystem.writeFile({path:name,data:b64,directory:"CACHE"}).then(function(w){
+            return P.Share.share({title:T("share_t"),files:[w.uri]});
+          }).then(res,rej);
+        };
+        fr.onerror=rej;fr.readAsDataURL(blob);
+      });
+    }
+    var file=null;try{file=new File([blob],name,{type:"image/png"})}catch(e){}
+    if(file&&navigator.canShare&&navigator.canShare({files:[file]})&&/Android|iPhone|iPad/i.test(navigator.userAgent)){
+      return navigator.share({files:[file],title:T("share_t")});
+    }
+    return new Promise(function(res){
+      var u=URL.createObjectURL(blob),a=document.createElement("a");
+      a.href=u;a.download=name;document.body.appendChild(a);a.click();
+      setTimeout(function(){URL.revokeObjectURL(u);a.remove();res()},800);
+    });
+  }
+  $("dl").addEventListener("click",function(){
+    if(!made)return;
+    $("cv").toBlob(function(b){
+      saveBlob(b,fname()).catch(function(err){
+        if(err&&(err.name==="AbortError"||/cancel/i.test(String(err.message||err))))return;
+        $("hint").textContent=T("dl_fail");
+      });
+    },"image/png");
+  });
+  function renderSample(id,o){
+    var cv=$(id);if(!cv||!sample)return;
+    var keep=NSTYLE;
+    FANCY=!!o.grad;HALO=rgba(o.bg,0.9);LOGO=o.logo||"";NSTYLE=o.ns||"plain";NCOL=null;TCOL=null;
+    PAINT=o.grad?function(x,W,H){
+      var g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,GRADS[o.grad-1][0]);g.addColorStop(1,GRADS[o.grad-1][1]);
+      x.fillStyle=g;x.fillRect(0,0,W,H);x.fillStyle=rgba(o.bg,o.veil);x.fillRect(0,0,W,H);
+    }:null;
+    draw(cv,sample,o.st,o.fg,o.bg,o.name,o.note,34,300);
+    PAINT=null;FANCY=false;LOGO="";NSTYLE=keep;
+  }
+  function renderSamples(){
+    renderSample("hero1",{st:"dots",fg:"#1e1b4b",bg:"#ffffff",grad:2,veil:0.7,logo:"ig",name:T("sn_h_name"),note:T("sn_note"),ns:"bold"});
+    renderSample("sp1",{st:"dots",fg:"#1d4ed8",bg:"#ffffff",logo:"fb",name:T("sn1_name"),note:T("sn_note")});
+    renderSample("sp2",{st:"soft",fg:"#9d174d",bg:"#fdf2f8",grad:4,veil:0.72,logo:"ig",name:T("sn2_name"),note:T("sn2_note"),ns:"bold"});
+    renderSample("sp3",{st:"classic",fg:"#047857",bg:"#ecfdf5",logo:"yt",name:T("sn3_name"),note:T("sn3_note")});
+    renderSample("sp4",{st:"mini",fg:"#111827",bg:"#fffbeb",grad:5,veil:0.75,logo:"x",name:T("sn4_name"),note:T("sn4_note"),ns:"serif"});
+  }
+  function setGreet(){
+    var h=new Date().getHours(),g=h<5?"g_night":h<12?"g_morning":h<15?"g_noon":h<18?"g_aft":h<20?"g_eve":"g_night";
+    $("greet").textContent="👋 "+T(g)+"! "+T("g_welcome");
+  }
+  function applyLang(){
+    document.documentElement.lang=LANG;
+    [].forEach.call(document.querySelectorAll("[data-i18n]"),function(e){e.textContent=T(e.getAttribute("data-i18n"))});
+    [].forEach.call(document.querySelectorAll("[data-i18n-ph]"),function(e){e.placeholder=T(e.getAttribute("data-i18n-ph"))});
+    [].forEach.call(document.querySelectorAll("[data-i18n-al]"),function(e){e.setAttribute("aria-label",T(e.getAttribute("data-i18n-al")))});
+    [].forEach.call(document.querySelectorAll("#ns .lgb"),function(e){e.textContent=T("chip")+" Az";e.title=T("ns_"+e.dataset.ns);e.setAttribute("aria-label",e.title)});
+    [].forEach.call(document.querySelectorAll("#lg .lgb[data-lg]"),function(e){e.title=T(e.dataset.lg);e.setAttribute("aria-label",e.title)});
+    [].forEach.call(document.querySelectorAll(".langs button"),function(b){b.classList.toggle("on",b.dataset.l===LANG)});
+    if(CONTACT_EMAIL){var ce=document.querySelector('[data-i18n="pv_e"]');if(ce){ce.removeAttribute("data-i18n");ce.textContent=CONTACT_EMAIL}}
+    document.title=T("title");
+    var m=document.querySelector('meta[name="description"]');if(m)m.setAttribute("content",T("desc"));
+    setGreet();colorsChanged();renderSamples();
+  }
+  [].forEach.call(document.querySelectorAll(".langs button"),function(b){
+    b.addEventListener("click",function(){LANG=b.dataset.l;try{localStorage.setItem("qrd_lang",LANG)}catch(e){}applyLang()});
+  });
+  function route(){
+    var pp=location.hash==="#privacy";
+    document.body.classList.toggle("pp",pp);
+    if(pp)window.scrollTo(0,0);
+  }
+  window.addEventListener("hashchange",route);
+  applyLang();route();
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(renderSamples);
+})();
+</script>
+</body>
+</html>
