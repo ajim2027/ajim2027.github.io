@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>শুভ নববর্ষ ২০২৭</title>
+<meta name="claude:search" content="A Bengali New Year 2027 greeting. Tap the gift button to see a glowing 3D 2027 rise among fireworks, with a wish from the sender. Night sky design.">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@500;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html,body{height:100%;margin:0}
+body{background:#120a35;color:#fff4d6;font-family:'Baloo Da 2',sans-serif;text-align:center;overflow:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+main{position:relative;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:0 20px;box-sizing:border-box}
+button{font:800 20px 'Baloo Da 2',sans-serif;background:#ffc53d;color:#2a1250;border:0;border-radius:40px;padding:14px 32px}
+button:focus-visible{outline:3px solid #fff}
+.scene{perspective:700px}
+.year{position:relative;font:800 min(27vw,150px)/1.1 'Baloo Da 2',sans-serif;transform-style:preserve-3d;animation:spin 5s ease-in-out infinite alternate}
+.year span{position:absolute;inset:0}
+.year span:first-child{position:relative}
+@keyframes spin{from{transform:rotateY(-32deg) rotateX(8deg)}to{transform:rotateY(32deg) rotateX(-4deg)}}
+h1{font-size:34px;margin:0}
+p{font-size:19px;margin:0;max-width:22em}
+#show{display:none}
+select,input{font:500 18px 'Baloo Da 2',sans-serif;border:2px solid #ffc53d;border-radius:30px;padding:10px 18px;background:#24155c;color:#fff;text-align:center;width:min(100%,300px);box-sizing:border-box}
+#make{display:flex;flex-direction:column;align-items:center;gap:10px;width:100%}
+[hidden]{display:none!important}
+.open #show{display:contents}
+.open #gift{display:none}
+#show>*{animation:rise 1.2s both}
+#show .scene{animation-delay:.2s}
+@keyframes rise{from{opacity:0;translate:0 60px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+body{background:linear-gradient(#07031f,#24104f 55%,#7a2a6b)}
+.sky{position:fixed;inset:0;pointer-events:none;background:radial-gradient(circle at 82% 12%,#fff3c4 0 22px,#fff3c433 23px 40px,transparent 70px),radial-gradient(#fff 1px,transparent 1.6px) 0 0/73px 89px,radial-gradient(#ffe9a0 1px,transparent 1.8px) 31px 47px/131px 113px}
+.city{position:fixed;left:0;bottom:0;width:100%;height:18%;pointer-events:none}
+.party{display:flex;justify-content:center;gap:min(22vw,120px);margin-bottom:-18px}
+.guy{width:44px;height:62px;animation:dance .6s ease-in-out infinite alternate!important;transform-origin:bottom}
+@keyframes dance{from{transform:translateY(0) rotate(-12deg)}to{transform:translateY(-12px) rotate(12deg)}}
+#wish{font-size:clamp(34px,11vw,56px);line-height:1.3;background:linear-gradient(100deg,#ffc53d 30%,#fff 50%,#ffc53d 70%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
+#show>#wish{animation:rise 1.2s both,shine 3s linear infinite}
+@keyframes shine{to{background-position:-250% 0}}
+#dear{font-size:24px;font-weight:800}
+#sign{font-weight:800;font-size:22px;color:#ffd95e;border-block:1px solid #ffd95e88;padding:6px 22px}
+main{gap:16px!important;height:auto;min-height:100%;padding-block:20px}
+body{overflow:hidden auto}
+#old{width:min(100%,420px);overflow:visible;animation:rise .6s}
+#old text{font:800 140px "Baloo Da 2",sans-serif;text-anchor:middle}
+</style>
+<style>
+.village{position:fixed;left:0;bottom:0;width:100%;height:46%;pointer-events:none}
+.dawn{position:fixed;inset:0;pointer-events:none;background:linear-gradient(#1b2a66,#7b4f93 45%,#f28a63 70%,#ffd58a);opacity:.25;transition:opacity 14s}
+.open .dawn{opacity:1}
+.sun{transform:translateY(75px);transition:transform 16s ease-out}
+.open .sun{transform:translateY(-30px)}
+.sky{transition:opacity 10s}.open .sky{opacity:.3}
+.sway{transform-box:fill-box;transform-origin:bottom;animation:sway 3s ease-in-out infinite alternate}
+@keyframes sway{from{transform:skewX(-3deg)}to{transform:skewX(4deg)}}
+.bird{animation:fly 16s linear infinite}
+@keyframes fly{from{transform:translate(-160px,15px)}to{transform:translate(360px,-30px)}}
+.wing{transform-box:fill-box;animation:flap .35s ease-in-out infinite alternate}
+@keyframes flap{to{d:path("M-9 -3Q-4 2 0 0Q4 2 9 -3")}}
+.ripple{animation:flow 3s linear infinite}
+@keyframes flow{to{stroke-dashoffset:64}}
+main{text-shadow:0 2px 8px #12062fcc;padding-bottom:16vh!important}
+#wish{text-shadow:none}
+</style>
+<style>#langs{display:flex;gap:8px}#langs button{font-size:16px;padding:6px 16px;background:#24155c;color:#fff4d6;border:2px solid #ffc53d}#langs button[aria-pressed=true]{background:#ffc53d;color:#2a1250}</style>
+</head>
+<body>
+<div class="dawn"></div><div class="sky"></div><svg class="village" viewBox="0 0 400 260" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><radialGradient id="glow"><stop offset=".25" stop-color="#fff3b0"/><stop offset=".45" stop-color="#ffb347" stop-opacity=".8"/><stop offset="1" stop-color="#ff7a45" stop-opacity="0"/></radialGradient><linearGradient id="far" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#6d5a8c"/><stop offset="1" stop-color="#3f4a66"/></linearGradient><linearGradient id="field" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#7f9a3f"/><stop offset="1" stop-color="#24411f"/></linearGradient><linearGradient id="wall" x1="0" x2="1"><stop stop-color="#d9a066"/><stop offset="1" stop-color="#8f5a36"/></linearGradient><linearGradient id="roof" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#c9843a"/><stop offset="1" stop-color="#74401c"/></linearGradient></defs><g class="sun"><circle cx="270" cy="120" r="70" fill="url(#glow)"/></g><path fill="url(#far)" d="M0 145Q60 100 130 135T270 130T400 118V260H0Z"/><path fill="#33553a" d="M0 165Q50 140 100 160T200 155T300 160T400 148V260H0Z"/><path fill="url(#field)" d="M0 180Q200 162 400 180V260H0Z"/><path fill="#c98f7a" opacity=".8" d="M400 196Q300 188 250 204T150 222T0 232v14Q110 244 180 232T290 214T400 214Z"/><path class="ripple" stroke="#ffe2b0" stroke-width="1.5" stroke-dasharray="10 22" fill="none" d="M400 203Q300 197 250 212T150 231T0 239"/><g transform="translate(75 190) scale(1)"><path fill="#4a2c17" d="M-4 0-2-35h4L4 0Z"/><g class="sway" style="animation-delay:-1.2s"><circle cx="-14" cy="-45" r="9" fill="#4f8c43"/><circle cx="6" cy="-48" r="9" fill="#2c6436"/><circle cx="5" cy="-56" r="11" fill="#3b7a3d"/><circle cx="-15" cy="-34" r="10" fill="#3b7a3d"/><circle cx="-13" cy="-50" r="10" fill="#4f8c43"/><circle cx="-8" cy="-35" r="9" fill="#4f8c43"/><circle cx="9" cy="-53" r="11" fill="#2c6436"/><circle cx="5" cy="-42" r="14" fill="#3b7a3d"/><circle cx="4" cy="-52" r="13" fill="#3b7a3d"/><circle cx="-17" cy="-35" r="13" fill="#1f4d2b"/><circle cx="-1" cy="-41" r="15" fill="#4f8c43"/><circle cx="-21" cy="-46" r="13" fill="#3b7a3d"/><circle cx="10" cy="-56" r="9" fill="#2c6436"/><circle cx="-16" cy="-56" r="12" fill="#3b7a3d"/><circle cx="-20" cy="-34" r="10" fill="#3b7a3d"/><circle cx="-14" cy="-32" r="14" fill="#3b7a3d"/></g></g><g transform="translate(94 162) scale(1)"><path fill="url(#wall)" d="M0 0h50v30H0Z"/><path fill="url(#roof)" d="M-9 3 12-20h30L59 3Z"/><path stroke="#5a2e14" stroke-width=".8" d="M2-6h46M-3-1h56M7-12h36"/><path fill="#3b1f12" d="M20 30V10h11v20Z"/><path fill="#ffd36b" d="M6 9h9v9H6ZM36 9h9v9h-9Z"/><path stroke="#5a2e14" d="M10.5 9v9M6 13.5h9M40.5 9v9M36 13.5h9"/></g><g transform="translate(150 170) scale(0.7)"><path fill="url(#wall)" d="M0 0h50v30H0Z"/><path fill="url(#roof)" d="M-9 3 12-20h30L59 3Z"/><path stroke="#5a2e14" stroke-width=".8" d="M2-6h46M-3-1h56M7-12h36"/><path fill="#3b1f12" d="M20 30V10h11v20Z"/><path fill="#ffd36b" d="M6 9h9v9H6ZM36 9h9v9h-9Z"/><path stroke="#5a2e14" d="M10.5 9v9M6 13.5h9M40.5 9v9M36 13.5h9"/></g><g transform="translate(196 188) scale(0.8)"><path fill="none" stroke="#5b3b22" stroke-width="5" d="M0 0Q-8-40 4-78"/><g transform="translate(4 -78)"><g class="sway"><path transform="rotate(-165)" fill="#2f6b35" d="M0 0Q18-14 40 4Q18-5 0 0Z"/><path transform="rotate(-125)" fill="#2f6b35" d="M0 0Q18-14 40 4Q18-5 0 0Z"/><path transform="rotate(-80)" fill="#2f6b35" d="M0 0Q18-14 40 4Q18-5 0 0Z"/><path transform="rotate(-40)" fill="#2f6b35" d="M0 0Q18-14 40 4Q18-5 0 0Z"/><path transform="rotate(0)" fill="#2f6b35" d="M0 0Q18-14 40 4Q18-5 0 0Z"/><path transform="rotate(35)" fill="#2f6b35" d="M0 0Q18-14 40 4Q18-5 0 0Z"/><path transform="rotate(200)" fill="#2f6b35" d="M0 0Q18-14 40 4Q18-5 0 0Z"/></g></g></g><g transform="translate(280 168) scale(0.9)"><path fill="url(#wall)" d="M0 0h50v30H0Z"/><path fill="url(#roof)" d="M-9 3 12-20h30L59 3Z"/><path stroke="#5a2e14" stroke-width=".8" d="M2-6h46M-3-1h56M7-12h36"/><path fill="#3b1f12" d="M20 30V10h11v20Z"/><path fill="#ffd36b" d="M6 9h9v9H6ZM36 9h9v9h-9Z"/><path stroke="#5a2e14" d="M10.5 9v9M6 13.5h9M40.5 9v9M36 13.5h9"/></g><g transform="translate(342 192) scale(1.1)"><path fill="#4a2c17" d="M-4 0-2-35h4L4 0Z"/><g class="sway" style="animation-delay:-2.1s"><circle cx="12" cy="-42" r="15" fill="#3b7a3d"/><circle cx="-17" cy="-50" r="8" fill="#2c6436"/><circle cx="5" cy="-56" r="12" fill="#1f4d2b"/><circle cx="18" cy="-56" r="12" fill="#1f4d2b"/><circle cx="16" cy="-51" r="9" fill="#3b7a3d"/><circle cx="-15" cy="-44" r="8" fill="#3b7a3d"/><circle cx="13" cy="-45" r="12" fill="#2c6436"/><circle cx="-20" cy="-42" r="11" fill="#1f4d2b"/><circle cx="-12" cy="-50" r="8" fill="#2c6436"/><circle cx="-10" cy="-49" r="12" fill="#2c6436"/><circle cx="-4" cy="-44" r="10" fill="#3b7a3d"/><circle cx="0" cy="-33" r="8" fill="#3b7a3d"/><circle cx="-20" cy="-58" r="8" fill="#2c6436"/><circle cx="10" cy="-43" r="11" fill="#4f8c43"/><circle cx="-16" cy="-37" r="14" fill="#4f8c43"/><circle cx="12" cy="-32" r="14" fill="#3b7a3d"/></g></g><g transform="translate(316 190) scale(1)"><path fill="none" stroke="#5b3b22" stroke-width="5" d="M0 0Q-8-40 4-78"/><g transform="translate(4 -78)"><g class="sway"><path transform="rotate(-165)" fill="#2f6b35" d="M0 0Q18-14 40 4Q18-5 0 0Z"/><path transform="rotate(-125)" fill="#2f6b35" d="M0 0Q18-14 40 4Q18-5 0 0Z"/><path transform="rotate(-80)" fill="#2f6b35" d="M0 0Q18-14 40 4Q18-5 0 0Z"/><path transform="rotate(-40)" fill="#2f6b35" d="M0 0Q18-14 40 4Q18-5 0 0Z"/><path transform="rotate(0)" fill="#2f6b35" d="M0 0Q18-14 40 4Q18-5 0 0Z"/><path transform="rotate(35)" fill="#2f6b35" d="M0 0Q18-14 40 4Q18-5 0 0Z"/><path transform="rotate(200)" fill="#2f6b35" d="M0 0Q18-14 40 4Q18-5 0 0Z"/></g></g></g><g class="sway" stroke="#a9b84a" fill="none" stroke-width="1.2"><path d="M165 262q1-6 3-11q-2 6 0 13"/><path d="M24 234q1-6 6-8q-2 6 0 10"/><path d="M298 233q1-6 6-9q-2 6 0 8"/><path d="M44 245q1-6 5-8q-2 6 0 9"/><path d="M46 249q1-6 5-8q-2 6 0 12"/><path d="M63 262q1-6 3-13q-2 6 0 13"/><path d="M298 262q1-6 2-12q-2 6 0 12"/><path d="M203 233q1-6 3-8q-2 6 0 12"/><path d="M68 241q1-6 5-9q-2 6 0 12"/><path d="M60 250q1-6 4-12q-2 6 0 13"/><path d="M92 235q1-6 6-12q-2 6 0 13"/><path d="M96 243q1-6 2-12q-2 6 0 13"/><path d="M32 250q1-6 2-12q-2 6 0 9"/><path d="M254 253q1-6 6-11q-2 6 0 10"/><path d="M238 250q1-6 5-10q-2 6 0 10"/><path d="M127 257q1-6 3-13q-2 6 0 9"/><path d="M41 250q1-6 4-12q-2 6 0 11"/><path d="M175 255q1-6 5-10q-2 6 0 12"/><path d="M37 235q1-6 6-11q-2 6 0 9"/><path d="M387 242q1-6 3-11q-2 6 0 11"/><path d="M20 262q1-6 2-12q-2 6 0 12"/><path d="M160 242q1-6 4-12q-2 6 0 11"/><path d="M296 257q1-6 5-8q-2 6 0 8"/><path d="M138 247q1-6 2-8q-2 6 0 13"/><path d="M359 241q1-6 6-13q-2 6 0 11"/><path d="M145 254q1-6 5-13q-2 6 0 10"/><path d="M11 262q1-6 5-10q-2 6 0 9"/><path d="M312 235q1-6 5-8q-2 6 0 9"/><path d="M393 241q1-6 3-13q-2 6 0 9"/><path d="M203 244q1-6 5-8q-2 6 0 9"/><path d="M229 244q1-6 6-10q-2 6 0 9"/><path d="M220 259q1-6 6-10q-2 6 0 13"/><path d="M212 243q1-6 5-9q-2 6 0 9"/><path d="M42 237q1-6 3-9q-2 6 0 13"/><path d="M119 232q1-6 5-12q-2 6 0 9"/><path d="M134 241q1-6 2-9q-2 6 0 11"/><path d="M273 243q1-6 6-12q-2 6 0 10"/><path d="M64 254q1-6 6-12q-2 6 0 13"/><path d="M346 255q1-6 2-11q-2 6 0 13"/><path d="M286 244q1-6 5-11q-2 6 0 11"/><path d="M53 247q1-6 5-8q-2 6 0 9"/><path d="M34 238q1-6 5-9q-2 6 0 8"/><path d="M174 251q1-6 2-8q-2 6 0 8"/><path d="M290 236q1-6 6-8q-2 6 0 10"/><path d="M314 232q1-6 2-9q-2 6 0 12"/><path d="M192 236q1-6 4-10q-2 6 0 12"/><path d="M186 247q1-6 2-8q-2 6 0 11"/><path d="M238 247q1-6 5-10q-2 6 0 8"/><path d="M73 235q1-6 4-13q-2 6 0 10"/><path d="M245 258q1-6 3-12q-2 6 0 8"/><path d="M105 262q1-6 6-10q-2 6 0 9"/><path d="M353 249q1-6 2-12q-2 6 0 10"/><path d="M329 259q1-6 2-13q-2 6 0 10"/><path d="M265 243q1-6 3-10q-2 6 0 9"/><path d="M272 249q1-6 6-10q-2 6 0 13"/><path d="M114 251q1-6 3-9q-2 6 0 11"/><path d="M378 257q1-6 3-9q-2 6 0 12"/><path d="M252 243q1-6 2-8q-2 6 0 10"/><path d="M241 240q1-6 3-13q-2 6 0 12"/><path d="M176 246q1-6 4-10q-2 6 0 8"/><path d="M112 235q1-6 3-11q-2 6 0 9"/><path d="M172 238q1-6 5-12q-2 6 0 12"/><path d="M0 247q1-6 4-13q-2 6 0 8"/><path d="M338 235q1-6 5-13q-2 6 0 9"/><path d="M244 260q1-6 3-11q-2 6 0 13"/><path d="M170 234q1-6 5-11q-2 6 0 11"/><path d="M380 262q1-6 2-13q-2 6 0 9"/><path d="M87 236q1-6 2-9q-2 6 0 12"/><path d="M238 257q1-6 3-12q-2 6 0 12"/><path d="M242 253q1-6 4-9q-2 6 0 12"/><path d="M280 236q1-6 2-8q-2 6 0 13"/><path d="M332 235q1-6 6-13q-2 6 0 9"/><path d="M222 259q1-6 3-9q-2 6 0 8"/><path d="M128 238q1-6 4-12q-2 6 0 9"/><path d="M391 250q1-6 4-10q-2 6 0 12"/><path d="M214 258q1-6 3-8q-2 6 0 13"/><path d="M181 260q1-6 5-13q-2 6 0 12"/><path d="M264 245q1-6 6-9q-2 6 0 12"/><path d="M77 248q1-6 6-8q-2 6 0 11"/><path d="M397 237q1-6 6-8q-2 6 0 9"/><path d="M88 236q1-6 5-12q-2 6 0 13"/><path d="M61 249q1-6 2-10q-2 6 0 13"/><path d="M265 248q1-6 6-11q-2 6 0 8"/><path d="M286 233q1-6 3-9q-2 6 0 10"/><path d="M21 256q1-6 2-12q-2 6 0 11"/><path d="M287 232q1-6 2-11q-2 6 0 10"/><path d="M313 248q1-6 6-12q-2 6 0 9"/><path d="M354 240q1-6 5-12q-2 6 0 12"/><path d="M244 248q1-6 3-13q-2 6 0 12"/><path d="M132 261q1-6 6-9q-2 6 0 11"/></g><g class="bird" style="animation-delay:-0s"><path transform="translate(120 70) scale(1)" class="wing" fill="none" stroke="#1b1330" stroke-width="2" stroke-linecap="round" d="M-9 0Q-4-7 0 0Q4-7 9 0"/></g><g class="bird" style="animation-delay:-0.4s"><path transform="translate(98 82) scale(0.7)" class="wing" fill="none" stroke="#1b1330" stroke-width="2" stroke-linecap="round" d="M-9 0Q-4-7 0 0Q4-7 9 0"/></g><g class="bird" style="animation-delay:-0.8s"><path transform="translate(142 85) scale(0.8)" class="wing" fill="none" stroke="#1b1330" stroke-width="2" stroke-linecap="round" d="M-9 0Q-4-7 0 0Q4-7 9 0"/></g><g class="bird" style="animation-delay:-6s"><path transform="translate(60 55) scale(0.6)" class="wing" fill="none" stroke="#1b1330" stroke-width="2" stroke-linecap="round" d="M-9 0Q-4-7 0 0Q4-7 9 0"/></g><g class="bird" style="animation-delay:-6.5s"><path transform="translate(80 62) scale(0.5)" class="wing" fill="none" stroke="#1b1330" stroke-width="2" stroke-linecap="round" d="M-9 0Q-4-7 0 0Q4-7 9 0"/></g></svg><canvas id="c" aria-hidden="true"></canvas>
+<main>
+<div id="gift" style="display:contents">
+<div id="langs" role="group" aria-label="Language"><button data-l="0">বাংলা</button><button data-l="1">हिन्दी</button><button data-l="2">English</button></div>
+<h1 id="hello">আপনার জন্য একটা উপহার 🎁</h1>
+<p id="by"></p>
+<button id="open">উপহার খুলুন</button>
+<div id="make">
+<select id="rel" aria-label="তিনি আপনার কে হন"><option value="">তিনি আপনার কে হন?</option><option value="0">বন্ধু</option><option value="1">শিক্ষক / শিক্ষিকা</option><option value="2">দাদা</option><option value="3">দিদি</option><option value="4">ভাই</option><option value="5">বোন</option><option value="6">মা</option><option value="7">বাবা</option><option value="8">অন্য কেউ</option></select>
+<input id="to" maxlength="30" placeholder="যাকে পাঠাবেন তার নাম" aria-label="যাকে পাঠাবেন তার নাম">
+<input id="name" maxlength="30" placeholder="আপনার নাম লিখুন" aria-label="আপনার নাম">
+<button id="copy">সেন্ড করুন</button>
+<input id="link" readonly hidden aria-label="উপহারের লিংক">
+<p id="msg" role="status"></p>
+</div>
+</div>
+<svg id="old" viewBox="0 0 400 160" role="img" aria-label="২০২৬" style="display:none"></svg>
+<div id="show">
+<h1 id="wish">শুভ নববর্ষ</h1>
+<p id="dear"></p>
+<div class="party"><svg class="guy" style="animation-delay:0s" viewBox="0 0 40 56" aria-hidden="true"><path d="M20 0 13 14h14Z" fill="#ff5fa2"/><circle cx="20" cy="19" r="7" fill="#ffd2a8"/><path d="M20 26v15M20 30 6 19M20 30 34 19M20 41 11 54M20 41 29 54" stroke="#4de0d0" stroke-width="5" stroke-linecap="round" fill="none"/></svg><svg class="guy" style="animation-delay:-0.3s" viewBox="0 0 40 56" aria-hidden="true"><path d="M20 0 13 14h14Z" fill="#ff5fa2"/><circle cx="20" cy="19" r="7" fill="#ffd2a8"/><path d="M20 26v15M20 30 6 19M20 30 34 19M20 41 11 54M20 41 29 54" stroke="#ffc53d" stroke-width="5" stroke-linecap="round" fill="none"/></svg></div>
+<div class="scene"><div class="year" id="year" role="img" aria-label="২০২৭"></div></div>
+<p id="wishmsg">নতুন বছরের প্রতিটি দিন হোক আলোয় ভরা। আপনার স্বপ্ন পূরণ হোক, ঘরে থাকুক সুখ, শান্তি ও সমৃদ্ধি।</p>
+<p id="sign"></p>
+<button id="again">আপনিও কাউকে পাঠান</button>
+</div>
+</main>
+<script>
+const BN=['বন্ধু, তোমার সাথে কাটানো প্রতিটা মুহূর্ত আমার কাছে দামি। নতুন বছরে আড্ডা আর হাসি আরও বাড়ুক, তোমার সব স্বপ্ন সত্যি হোক।','আপনার কাছে যা শিখেছি, তা আমার জীবনের পথের আলো। আপনার ধৈর্য, স্নেহ আর শিক্ষার জন্য আমি চিরকৃতজ্ঞ। নতুন বছরে আপনি সুস্থ ও আনন্দে থাকুন, আপনার আশীর্বাদ যেন সবসময় পাই। প্রণাম জানবেন।','দাদা, বিপদে-আপদে তুমি সবসময় ভরসা। নতুন বছর তোমার জীবনে আনুক সাফল্য, সুস্থতা আর অনেক আনন্দ।','দিদি, তোমার স্নেহ আর যত্ন আমার বড় পাওয়া। নতুন বছরে তোমার মুখে হাসি লেগে থাকুক, সব ইচ্ছে পূরণ হোক।','ভাই, তুই অনেক বড় হ, নিজের স্বপ্ন পূরণ কর। নতুন বছরে তোর জন্য রইল অনেক ভালোবাসা আর আশীর্বাদ।','বোন, তোর হাসিতে ঘর আলো হয়ে থাকে। নতুন বছরে তুই ভালো থাক, এগিয়ে যা, তোর সব স্বপ্ন পূরণ হোক।','মা, তোমার ভালোবাসার ঋণ কোনোদিন শোধ হওয়ার নয়। নতুন বছরে তুমি সুস্থ থাকো, সবসময় হাসিখুশি থাকো। তোমার আশীর্বাদই আমার শক্তি। প্রণাম নিও।','বাবা, তোমার পরিশ্রম আর ত্যাগেই আমার পথ চলা। নতুন বছরে তুমি সুস্থ ও নিশ্চিন্তে থাকো, তোমাকে গর্বিত করতে পারি যেন। প্রণাম নিও।','নতুন বছরের প্রতিটি দিন হোক আলোয় ভরা। ঘরে থাকুক সুখ, শান্তি ও সমৃদ্ধি।'];
+const $=id=>document.getElementById(id);
+const L=[
+{code:'bn',hi:'আপনার জন্য একটা উপহার 🎁',send:'প্রিয়জনকে নববর্ষের উপহার পাঠান 🎁',by:n=>n+' আপনাকে পাঠিয়েছে',open:'উপহার খুলুন',see:'নিজে দেখে নিন',who:'তিনি আপনার কে হন?',to:'যাকে পাঠাবেন তার নাম',name:'আপনার নাম লিখুন',copy:'সেন্ড করুন',wish:'শুভ নববর্ষ',love:'ভালোবাসা সহ, ',again:'আপনিও কাউকে পাঠান',need:'আগে নাম লিখুন',done:'লিংক কপি হয়েছে, এবার পেস্ট করে পাঠান',hold:'লিংকটা চেপে ধরে কপি করুন',share:'আপনার জন্য নববর্ষের উপহার 🎁',
+rel:['বন্ধু','শিক্ষক / শিক্ষিকা','দাদা','দিদি','ভাই','বোন','মা','বাবা','অন্য কেউ'],
+dear:['প্রিয় বন্ধু','শ্রদ্ধেয়','শ্রদ্ধেয় দাদা','শ্রদ্ধেয় দিদি','স্নেহের ভাই','স্নেহের বোন','শ্রদ্ধেয় মা','শ্রদ্ধেয় বাবা','প্রিয়'],
+w:BN},
+{code:'hi',hi:'आपके लिए एक उपहार 🎁',send:'अपनों को नए साल का उपहार भेजें 🎁',by:n=>n+' ने आपको भेजा है',open:'उपहार खोलें',see:'खुद देखें',who:'वे आपके कौन हैं?',to:'जिन्हें भेजना है उनका नाम',name:'अपना नाम लिखें',copy:'भेजें',wish:'नव वर्ष की शुभकामनाएँ',love:'स्नेह सहित, ',again:'आप भी किसी को भेजें',need:'पहले नाम लिखें',done:'लिंक कॉपी हो गया, अब पेस्ट करके भेजें',hold:'लिंक को दबाकर रखें और कॉपी करें',share:'आपके लिए नए साल का उपहार 🎁',
+rel:['दोस्त','शिक्षक / शिक्षिका','बड़े भाई','दीदी','छोटा भाई','छोटी बहन','माँ','पिताजी','कोई और'],
+dear:['प्रिय दोस्त','आदरणीय','आदरणीय भैया','आदरणीय दीदी','प्यारे भाई','प्यारी बहन','आदरणीय माँ','आदरणीय पिताजी','प्रिय'],
+w:['दोस्त, तुम्हारे साथ बिताया हर पल मेरे लिए कीमती है। नए साल में हँसी और बढ़े, तुम्हारा हर सपना पूरा हो।','आपसे जो सीखा है, वह मेरे जीवन की रोशनी है। आपके धैर्य, स्नेह और शिक्षा के लिए मैं सदा आभारी हूँ। नए साल में आप स्वस्थ और प्रसन्न रहें, आपका आशीर्वाद बना रहे। सादर प्रणाम।','भैया, हर मुश्किल में आप मेरा सहारा हैं। नया साल आपके लिए सफलता, सेहत और खुशियाँ लाए।','दीदी, आपका स्नेह मेरे लिए बहुत बड़ा है। नए साल में आपके चेहरे पर मुस्कान बनी रहे।','भाई, खूब आगे बढ़ो और अपने सपने पूरे करो। नए साल पर ढेर सारा प्यार और आशीर्वाद।','बहन, तुम्हारी हँसी से घर रोशन रहता है। नए साल में खुश रहो और आगे बढ़ो।','माँ, आपके प्यार का कर्ज़ कभी नहीं चुक सकता। नए साल में आप स्वस्थ और खुश रहें। आपका आशीर्वाद ही मेरी ताकत है। प्रणाम।','पिताजी, आपकी मेहनत और त्याग से ही मैं आगे बढ़ रहा हूँ। नए साल में आप स्वस्थ और निश्चिंत रहें। प्रणाम।','नए साल का हर दिन रोशनी से भरा हो। घर में सुख, शांति और समृद्धि रहे।']},
+{code:'en',hi:'A gift for you 🎁',send:'Send someone a New Year gift 🎁',by:n=>'Sent to you by '+n,open:'Open the gift',see:'Preview',who:'Who are they to you?',to:'Their name',name:'Your name',copy:'Send',wish:'Happy New Year',love:'With love, ',again:'Send one to someone',need:'Enter your name first',done:'Link copied. Paste it to send.',hold:'Press and hold the link to copy',share:'A New Year gift for you 🎁',
+rel:['Friend','Teacher','Elder brother','Elder sister','Younger brother','Younger sister','Mother','Father','Someone else'],
+dear:['Dear friend','Respected','Dear brother','Dear sister','Dear brother','Dear sister','Dear Mom','Dear Dad','Dear'],
+w:['Every moment with you is precious to me. May the new year bring more laughter and make your dreams come true.','What I learned from you lights my way. I am always grateful for your patience, care and teaching. I wish you a healthy and joyful new year, and I seek your blessings.','You have always been my support. May the new year bring you success, good health and happiness.','Your care means so much to me. May you keep smiling all year and may your wishes come true.','Grow tall and chase your dreams. Lots of love and blessings for the new year.','Your laughter lights up our home. Stay happy and keep moving forward this year.','Mom, I can never repay your love. Stay healthy and happy. Your blessings are my strength.','Dad, your hard work and sacrifice carry me forward. I hope to make you proud. Stay healthy and at peace.','May every day of the new year be full of light, with joy, peace and prosperity at home.']}];
+let lang=0,from='',to='',rel='',linked=false;
+const dec=h=>h?h.match(/.{4}/g).map(c=>String.fromCharCode(parseInt(c,16))).join(''):'';
+const enc=n=>n.split('').map(c=>c.charCodeAt(0).toString(16).padStart(4,'0')).join('');
+function render(){const t=L[lang],f=linked?from:$('name').value.trim(),n=linked?to:$('to').value.trim(),r=linked?rel:$('rel').value,d=n?(t.dear[r]||t.dear[8])+' '+n:'';
+document.documentElement.lang=t.code;$('make').hidden=linked;
+$('hello').textContent=linked?(d?d+', ':'')+t.hi:t.send;$('by').textContent=linked?t.by(f):'';$('open').textContent=linked?t.open:t.see;
+const o=$('rel').options;o[0].textContent=t.who;t.rel.forEach((x,i)=>o[i+1].textContent=x);
+$('to').placeholder=t.to;$('name').placeholder=t.name;$('copy').textContent=t.copy;$('msg').textContent='';
+$('wish').textContent=t.wish;$('dear').textContent=d;$('wishmsg').textContent=t.w[r]||t.w[8];$('sign').textContent=f?t.love+f:'';$('again').textContent=t.again;
+for(const b of $('langs').children)b.setAttribute('aria-pressed',b.dataset.l==lang)}
+function greet(){const m=location.hash.match(/^#from-((?:[0-9a-f]{4}){1,30})(?:-to-((?:[0-9a-f]{4}){1,30}))?(?:-r-([0-8]))?(?:-l-([0-2]))?$/);linked=!!m;if(m){from=dec(m[1]);to=dec(m[2]);rel=m[3]||'';lang=+(m[4]||0)}render()}
+for(const b of $('langs').children)b.onclick=()=>{lang=+b.dataset.l;render()};
+greet();addEventListener('hashchange',greet);
+$('again').onclick=()=>{document.body.classList.remove('open');$('gift').style.display='contents';linked=false;render()};
+$('copy').onclick=async()=>{const t=L[lang],n=$('name').value.trim(),q=$('to').value.trim();if(!n){$('msg').textContent=t.need;return}const u=location.href.split('#')[0]+'#from-'+enc(n)+(q?'-to-'+enc(q):'')+($('rel').value?'-r-'+$('rel').value:'')+'-l-'+lang;
+try{await navigator.share({url:u,text:t.share});return}catch(e){if(e.name==='AbortError')return}
+$('link').value=u;$('link').hidden=false;try{await navigator.clipboard.writeText(u);$('msg').textContent=t.done}catch(e){$('link').select();$('msg').textContent=t.hold}};
+const y=document.getElementById('year');
+for(let i=0;i<14;i++){const s=document.createElement('span');s.textContent='2027';s.style.transform=`translateZ(${-i*3}px)`;s.style.color=i?`hsl(${28-i},85%,${48-i*2}%)`:'#ffd95e';if(!i)s.style.textShadow='0 0 24px #ffb300';s.style.zIndex=20-i;y.appendChild(s)}
+const c=document.getElementById('c'),x=c.getContext('2d');let P=[],on=false;
+const size=()=>{c.width=innerWidth;c.height=innerHeight};size();onresize=size;
+function boom(px,py){const h=Math.random()*360;for(let i=0;i<60;i++){const a=Math.random()*6.28,v=Math.random()*4+1;P.push({x:px,y:py,dx:Math.cos(a)*v,dy:Math.sin(a)*v,l:1,h})}}
+const rnd=()=>boom(Math.random()*c.width,Math.random()*c.height*.6);
+const F=Array.from({length:50},(_,i)=>({x:Math.random(),y:Math.random(),v:.001+Math.random()*.002,h:i*47}));
+(function draw(){x.clearRect(0,0,c.width,c.height);P=P.filter(p=>p.l>0);for(const p of P){p.x+=p.dx;p.y+=p.dy;p.dy+=.035;p.l-=.012;x.fillStyle=`hsla(${p.h},95%,65%,${p.l})`;x.fillRect(p.x,p.y,3,3)}if(on)for(const f of F){f.y=(f.y+f.v)%1;x.fillStyle=`hsl(${f.h},90%,65%)`;x.fillRect(f.x*c.width+Math.sin(f.y*20+f.h)*12,f.y*c.height,5,8)}requestAnimationFrame(draw)})();
+const reveal=()=>{document.body.classList.add('open');document.getElementById('gift').style.display='none';if(!on&&!matchMedia('(prefers-reduced-motion: reduce)').matches){on=true;for(let i=0;i<4;i++)setTimeout(rnd,i*250);setInterval(()=>{if(!document.hidden)rnd()},900)}};
+c.parentNode.addEventListener('pointerdown',e=>{if(on)boom(e.clientX,e.clientY)});
+function breakOld(){const o=$('old'),NS='http://www.w3.org/2000/svg';o.innerHTML='';o.style.display='';
+const el=(n,a,par=o)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);par.appendChild(e);return e};
+const txt=(par,a)=>el('text',{x:200,y:128,...a},par).textContent='2026';
+const P=[];for(let r=0;r<5;r++){P[r]=[];for(let q=0;q<8;q++){const j=(v,m,d)=>v&&v<m?(Math.random()-.5)*d:0;P[r][q]=[q*400/7+j(q,7,34),r*40+j(r,4,24)]}}
+const defs=el('defs',{}),mask=el('mask',{id:'m'},defs);txt(mask,{fill:'#fff'});
+const tri=[];for(let r=0;r<4;r++)for(let q=0;q<7;q++){const a=P[r][q],b=P[r][q+1],c=P[r+1][q+1],d=P[r+1][q];tri.push([[a,b,c],r],[[a,c,d],r])}
+const G=tri.map(([t,r],i)=>{el('polygon',{points:t.join(' ')},el('clipPath',{id:'k'+i},defs));const g=el('g',{});txt(g,{fill:'#d9d4ee','clip-path':`url(#k${i})`});return[g,r]});
+const cr=el('g',{mask:'url(#m)',fill:'none',stroke:'#1a0b3d','stroke-width':2.5});
+tri.forEach(([t])=>{const l=el('polygon',{points:t.join(' '),pathLength:1,'stroke-dasharray':1,'stroke-dashoffset':1},cr);l.animate({strokeDashoffset:[1,0]},{duration:700,delay:700+Math.random()*1800,fill:'forwards'})});
+setTimeout(()=>{cr.remove();G.forEach(([g,r])=>{g.style.transformBox='fill-box';g.style.transformOrigin='center';g.animate([{transform:'none',opacity:1},{transform:`translate(${(Math.random()-.5)*120}px,${260+Math.random()*120}px) rotate(${(Math.random()-.5)*260}deg)`,opacity:0}],{duration:1500,delay:(3-r)*280+Math.random()*350,easing:'cubic-bezier(.5,0,1,.6)',fill:'forwards'})})},3200)}
+$('open').onclick=()=>{render();$('gift').style.display='none';if(matchMedia('(prefers-reduced-motion: reduce)').matches){reveal();return}breakOld();setTimeout(()=>{$('old').style.display='none';reveal()},6000)};
+</script>
+</body>
+</html>
